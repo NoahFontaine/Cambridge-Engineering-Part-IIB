@@ -1,4 +1,4 @@
-/build/
+# /build/
 *.aux
 *.bbl
 *.bcf
@@ -10,3 +10,4 @@
 *.run.xml
 *.synctex.gz
 *.toc
+*.bbl-SAVE-ERROR

@@ -6,9 +6,10 @@
 \usepackage{microtype}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{float}
 \usepackage{siunitx}
-\usepackage{enumitem}
-\usepackage{xcolor}
+\usepackage{enumitem,amssymb}
+\usepackage{soul,xcolor}
 \usepackage{csquotes}
 \usepackage[
   backend=biber,
@@ -28,7 +29,20 @@
 
 \newcommand{\todo}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
 \newcommand{\MtCOtwoe}{\ensuremath{\mathrm{MtCO_2e\,yr^{-1}}}}
+\newcommand{\MtCOtyr}{\MtCOtwoe}
 
-\title{Supermarket refrigeration:\\ reducing refrigerant leakage and energy use}
-\author{Candidate number: 2266T}
+\newlist{todolist}{itemize}{2}
+\setlist[todolist]{label=$\square$}
+\usepackage{pifont}
+\newcommand{\cmark}{\ding{51}}%
+\newcommand{\xmark}{\ding{55}}%
+\newcommand{\done}{\rlap{$\square$}{\raisebox{2pt}{\large\hspace{1pt}\cmark}}%
+\hspace{-2.5pt}}
+\newcommand{\wontfix}{\rlap{$\square$}{\large\hspace{1pt}\xmark}}
+
+\title{\textbf{Supermarket refrigeration: reducing refrigerant leakage and energy use}}
+\author{
+  2266T
+  \and
+  \today\\}
 \date{}
