@@ -1,0 +1,111 @@
+\documentclass[twocolumn]{article}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{geometry}
+\usepackage{afterpage}
+\usepackage{xcolor, soul}
+\usepackage{changepage}  % allows temporary margin adjustments
+\usepackage{amsmath}
+\usepackage[font=footnotesize, justification=centering]{caption}
+\usepackage{subcaption}
+\usepackage{wrapfig}
+\usepackage{multirow}
+\usepackage{booktabs}
+\usepackage{amssymb}
+\usepackage{soul,xcolor}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{siunitx}
+\usepackage{url}
+\usepackage{ctable}
+\usepackage{natbib}
+\bibliographystyle{plain}
+\usepackage{cleveref}
+\usepackage{physics}
+\usepackage[inline]{enumitem}
+\usepackage{titlesec}
+\usepackage{overpic}
+\usepackage[normalem]{ulem}
+\usetikzlibrary{intersections}
+\usepgfplotslibrary{fillbetween}
+
+\geometry{margin=2cm}
+\setlength{\columnsep}{0.5cm}
+
+\setlist[itemize]{nosep, topsep=-0em}
+% \titlespacing*{\subsection}{0pt}{1.5ex plus 0.5ex minus 0.2ex}{0.5ex}
+
+% \setlength{\fboxsep}{0pt} % Padding between border and image
+% \setlength{\fboxrule}{0.5pt} % Thickness of the border
+
+\title{\vspace{-2em}\textbf{4A2 CFD Final Report}}
+\author{
+  2266T
+  \and
+  \today\\}
+\date{}
+
+\begin{document}
+
+% \newgeometry{top=0.5cm, bottom=1.5cm, left=1.5cm, right=1.5cm}
+% \afterpage{\restoregeometry}
+\twocolumn[
+\maketitle
+\section{Summary}
+\noindent Include difficulties, highlights, what was learned, and what could be improved in the future.\vspace{3.5ex}
+]
+
+\section{Improvements to the basic solver}
+
+1 to 2 pages on the discussion of this. Use bump or bend case.
+Talk about how RK improved stability for high CFL, and makes the corner case work.
+How did it affect the maximum stable CFL
+number, minimum smoothing, accuracy of the numerical results, convergence speed, runtime,
+etc.
+There is no need to describe the basic code, which was the subject of the interim report,
+only describe developments that you have made to it.
+
+\subsection{Quantitative measure of convergence}
+
+Assuming the calculations are stable and converge to a final solution, the basic solver has two ways of stopping.
+Either it has reached a predetermined maximum number of steps allowed, or the maximum and average residuals have 
+reached a desired tolerance, also predetermined.
+\hl{for space remove that first paragraph}
+
+This situation is not ideal for the following reason \hl{cite one of the conv figures}. As the solution converges, 
+residuals often decrease at a very quick initial rate, then abruptly plateau to their ``converged'' values. While the 
+code adjusts the residual tolerance for different CFL values, it is still very difficult to predefine a suitable tolerance value,
+especially for varying smoothing factors or number of cells.
+
+Therefore, an alternative convergence criterion was applied. Interim residuals are taken every 500 steps, and compared to the previous value. 
+If the difference between the two averages is less than a predetermined tolerance (by default 2\% of the previous residual), the solution is considered converged.
+This method allows for a more dynamic and adaptive convergence check which can better accommodate varying parameters, especially smoothing factors.
+
+\subsection{Runge-Kutta scheme}
+
+To improve temporal accuracy and stability, a 4\textsuperscript{th} order Runge-Kutta scheme was implemented.
+This method allows for larger time steps while maintaining stability, and increases the CFL number stable domain to much higher values (\hl{cite the new stable range}).
+
+Furthermore, it allows for the corner solution to converge safely, something which the basic solver hasn't been able to do for any
+CFL and smoothing factor value.
+
+However, it greatly increases the computational cost per time step. This makes sense, as it requires 4 evaluations of the fluxes and source terms per timestep.
+\hl{how does this affect convergence, and accuracy?}
+
+
+\subsection{Spacially varying timestamp}
+
+
+
+\subsection{Residual averaging}
+
+\subsection{Multigrid convergence acceleration}
+
+Talk about how you decided to not continue with it for your extension, as it makes it harder for the extension to happen.
+
+\section{Extending the solver to real geometries and more advanced meshing}
+
+\section{Quantitative conclusions}
+
+\end{document}
