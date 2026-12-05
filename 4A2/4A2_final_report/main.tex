@@ -33,6 +33,10 @@
 \geometry{margin=2cm}
 \setlength{\columnsep}{0.5cm}
 
+\definecolor{navy}{HTML}{0B1F3A}
+
+\newcommand{\placeholder}[3]{\begin{tikzpicture}\node[draw=navy,dashed,fill=navy,text=navy!60,minimum width=#1,minimum height=#2,align=center,font=\small]{#3};\end{tikzpicture}}
+
 \setlist[itemize]{nosep, topsep=-0em}
 % \titlespacing*{\subsection}{0pt}{1.5ex plus 0.5ex minus 0.2ex}{0.5ex}
 
@@ -53,8 +57,31 @@
 \twocolumn[
 \maketitle
 \section{Summary}
-\noindent Include difficulties, highlights, what was learned, and what could be improved in the future.\vspace{3.5ex}
+\noindent Include difficulties, highlights, what was learned, and what could be improved in the future. \hl{talk about default CFL and $sfac$ parameters and values etc.}\vspace{3.5ex}
 ]
+
+\section{Basic solver baseline performance}
+
+The basic solver analysed in the interim report showed the following performance:
+
+\begin{table}[!h]
+    \centering
+    \footnotesize
+    \setlength{\tabcolsep}{2pt}
+    \caption{Basic solver baseline performance.}
+    \label{tab:basic_solver_performance}
+    \begin{tabular}{p{0.8cm} p{0.8cm} p{1.8cm} p{1.3cm} p{1.5cm} p{1.3cm}}
+        \toprule
+        Max CFL & Min $sfac$ & Iterations for convergence & CPU runtime (s) &
+        Mass-flow ratio & Entropy rise \\
+        \midrule
+        1.06 & 0.09 & 1800 & 0.369 & 0.976 & 0.0001010\\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+For consistency the mass flow rate ratio, the outlet entropy rise, the number of iterations to convergence and 
+the total CPU runtime were all found at a constant CFL value and smoothing factors of 0.4.
 
 \section{Improvements to the basic solver}
 
@@ -65,6 +92,7 @@ number, minimum smoothing, accuracy of the numerical results, convergence speed,
 etc.
 There is no need to describe the basic code, which was the subject of the interim report,
 only describe developments that you have made to it.
+
 
 \subsection{Quantitative measure of convergence}
 
@@ -87,18 +115,87 @@ This method allows for a more dynamic and adaptive convergence check which can b
 To improve temporal accuracy and stability, a 4\textsuperscript{th} order Runge-Kutta scheme was implemented.
 This method allows for larger time steps while maintaining stability, and increases the CFL number stable domain to much higher values (\hl{cite the new stable range}).
 
-Furthermore, it allows for the corner solution to converge safely, something which the basic solver hasn't been able to do for any
+Furthermore, as seen in \cref{fig:contours_corner_converged_solution}, it allows for the corner solution to converge safely, something which the basic solver hasn't been able to do for any
 CFL and smoothing factor value.
 
-However, it greatly increases the computational cost per time step. This makes sense, as it requires 4 evaluations of the fluxes and source terms per timestep.
+\begin{figure}[!h]
+    \centering
+    \placeholder{6cm}{4cm}{Converged corner solution}
+    \caption{Mach number contours for the corner converged solution}
+    \label{fig:contours_corner_converged_solution}
+\end{figure}
+
+However, it greatly increases the computational cost per time step. Looking at \cref{tab:basic_solver_performance} and \cref{tab:runge_kutta_performance}, 
+the CPU runtime is 3.51 times large. This makes sense, as it requires 4 evaluations of the fluxes and source terms per timestep, and the number of iterations
+to convergence is the same \hl{is this true?}.
 \hl{how does this affect convergence, and accuracy?}
+
+\begin{table}[!h]
+    \centering
+    \footnotesize
+    \setlength{\tabcolsep}{2pt}
+    \caption{Runge-Kutta improvement performance.}
+    \label{tab:runge_kutta_performance}
+    \begin{tabular}{p{0.8cm} p{0.8cm} p{1.8cm} p{1.3cm} p{1.5cm} p{1.3cm}}
+        \toprule
+        Max CFL & Min $sfac$ & Iterations for convergence & CPU runtime (s) &
+        Mass-flow ratio & Entropy rise \\
+        \midrule
+         &  & 1800 & 1.294 &  & \\
+        \bottomrule
+    \end{tabular}
+\end{table}
 
 
 \subsection{Spacially varying timestamp}
 
+Initially, a very conservative timestep was used, based on the smallest cell size and maximum speed in the domain.
+This was done to ensure stability, but it resulted in quite long runtimes that can be improved by varying the timestep based on local cell size and speed.
+This is especially important for cases where mesh size and fluid velocities vary widely, such as the bump case where the cells near the bump are much smaller than those in the rest of the domain.
+
+
+\hl{how does this affect the stable CFL domain?}
+
+\hl{how does this affect the runtime?}
+
+\hl{how does this affect convergence?}
+
+
+\begin{table}[!h]
+    \centering
+    \footnotesize
+    \setlength{\tabcolsep}{2pt}
+    \caption{Residual averaging improvement performance.}
+    \label{tab:spacially_varying_timestamp_performance}
+    \begin{tabular}{p{0.8cm} p{0.8cm} p{1.8cm} p{1.3cm} p{1.5cm} p{1.3cm}}
+        \toprule
+        Max CFL & Min $sfac$ & Iterations for convergence & CPU runtime (s) &
+        Mass-flow ratio & Entropy rise \\
+        \midrule
+         &  & & &  & \\
+        \bottomrule
+    \end{tabular}
+\end{table}
 
 
 \subsection{Residual averaging}
+
+
+\begin{table}[!h]
+    \centering
+    \footnotesize
+    \setlength{\tabcolsep}{2pt}
+    \caption{Residual averaging improvement performance.}
+    \label{tab:residual_averaging_performance}
+    \begin{tabular}{p{0.8cm} p{0.8cm} p{1.8cm} p{1.3cm} p{1.5cm} p{1.3cm}}
+        \toprule
+        Max CFL & Min $sfac$ & Iterations for convergence & CPU runtime (s) &
+        Mass-flow ratio & Entropy rise \\
+        \midrule
+         &  & & &  & \\
+        \bottomrule
+    \end{tabular}
+\end{table}
 
 \subsection{Multigrid convergence acceleration}
 
