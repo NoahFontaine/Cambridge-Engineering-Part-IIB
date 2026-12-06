@@ -56,11 +56,11 @@
 % \afterpage{\restoregeometry}
 \twocolumn[
 \maketitle
-\section{Summary}
+\section*{Summary}
 \noindent Include difficulties, highlights, what was learned, and what could be improved in the future. \hl{talk about default CFL and $sfac$ parameters and values etc.}\vspace{3.5ex}
 ]
 
-\section{Basic solver baseline performance}
+\section*{Basic solver baseline performance}
 
 The basic solver analysed in the interim report showed the following performance:
 
@@ -70,12 +70,12 @@ The basic solver analysed in the interim report showed the following performance
     \setlength{\tabcolsep}{2pt}
     \caption{Basic solver baseline performance.}
     \label{tab:basic_solver_performance}
-    \begin{tabular}{p{0.8cm} p{0.8cm} p{1.8cm} p{1.3cm} p{1.5cm} p{1.3cm}}
+    \begin{tabular}{p{0.8cm} p{0.8cm} p{1.8cm} p{1.3cm} p{1.5cm} p{1.2cm}}
         \toprule
         Max CFL & Min $sfac$ & Iterations for convergence & CPU runtime (s) &
         Mass-flow ratio & Entropy rise \\
         \midrule
-        1.06 & 0.09 & 1800 & 0.369 & 0.976 & 0.0001010\\
+        1.06 & 0.09 & 1800 & 0.369 & 0.976 & 0.01010\\
         \bottomrule
     \end{tabular}
 \end{table}
@@ -83,7 +83,7 @@ The basic solver analysed in the interim report showed the following performance
 For consistency the mass flow rate ratio, the outlet entropy rise, the number of iterations to convergence and 
 the total CPU runtime were all found at a constant CFL value and smoothing factors of 0.4.
 
-\section{Improvements to the basic solver}
+\section*{Improvements to the basic solver}
 
 1 to 2 pages on the discussion of this. Use bump or bend case.
 Talk about how RK improved stability for high CFL, and makes the corner case work.
@@ -94,7 +94,7 @@ There is no need to describe the basic code, which was the subject of the interi
 only describe developments that you have made to it.
 
 
-\subsection{Quantitative measure of convergence}
+\subsection*{Quantitative measure of convergence}
 
 Assuming the calculations are stable and converge to a final solution, the basic solver has two ways of stopping.
 Either it has reached a predetermined maximum number of steps allowed, or the maximum and average residuals have 
@@ -110,13 +110,28 @@ Therefore, an alternative convergence criterion was applied. Interim residuals a
 If the difference between the two averages is less than a predetermined tolerance (by default 2\% of the previous residual), the solution is considered converged.
 This method allows for a more dynamic and adaptive convergence check which can better accommodate varying parameters, especially smoothing factors.
 
-\subsection{Runge-Kutta scheme}
+\subsection*{Runge-Kutta scheme}
 
 To improve temporal accuracy and stability, a 4\textsuperscript{th} order Runge-Kutta scheme was implemented.
-This method allows for larger time steps while maintaining stability, and increases the CFL number stable domain to much higher values (\hl{cite the new stable range}).
+This method allows for larger time steps while maintaining stability, and increases the CFL number stable domain to a much higher value of 2.32, and the minimum smoothing factor to 0.01.
 
-Furthermore, as seen in \cref{fig:contours_corner_converged_solution}, it allows for the corner solution to converge safely, something which the basic solver hasn't been able to do for any
-CFL and smoothing factor value.
+\begin{table}[!h]
+    \centering
+    \footnotesize
+    \setlength{\tabcolsep}{2pt}
+    \caption{Runge-Kutta improvement performance.}
+    \label{tab:runge_kutta_performance}
+    \begin{tabular}{p{0.8cm} p{0.8cm} p{1.8cm} p{1.3cm} p{1.5cm} p{1.2cm}}
+        \toprule
+        Max CFL & Min $sfac$ & Iterations for convergence & CPU runtime (s) &
+        Mass-flow ratio & Entropy rise \\
+        \midrule
+        2.32 & 0.01 & 1800 & 1.294 & 0.976 & 0.0102 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+A positive effect of this much increased stability is that it allows for the corner solution to converge at default CFL and $sfac$ values, something which the basic solver hasn't been able to do for any value.
 
 \begin{figure}[!h]
     \centering
@@ -125,29 +140,16 @@ CFL and smoothing factor value.
     \label{fig:contours_corner_converged_solution}
 \end{figure}
 
-However, it greatly increases the computational cost per time step. Looking at \cref{tab:basic_solver_performance} and \cref{tab:runge_kutta_performance}, 
-the CPU runtime is 3.51 times large. This makes sense, as it requires 4 evaluations of the fluxes and source terms per timestep, and the number of iterations
-to convergence is the same \hl{is this true?}.
-\hl{how does this affect convergence, and accuracy?}
+However, it greatly increases the computational cost per time step. Looking at \cref{tab:basic_solver_performance,tab:runge_kutta_performance}, 
+the CPU runtime is around 3.5 times large. This makes sense, as it requires 4 evaluations of the fluxes and source terms per timestep, and the number of iterations
+to convergence is the same.
 
-\begin{table}[!h]
-    \centering
-    \footnotesize
-    \setlength{\tabcolsep}{2pt}
-    \caption{Runge-Kutta improvement performance.}
-    \label{tab:runge_kutta_performance}
-    \begin{tabular}{p{0.8cm} p{0.8cm} p{1.8cm} p{1.3cm} p{1.5cm} p{1.3cm}}
-        \toprule
-        Max CFL & Min $sfac$ & Iterations for convergence & CPU runtime (s) &
-        Mass-flow ratio & Entropy rise \\
-        \midrule
-         &  & 1800 & 1.294 &  & \\
-        \bottomrule
-    \end{tabular}
-\end{table}
+Accuracy is not affected by the Runge-Kutta scheme. The solution converges to the same values as the basic solver, and the mass flow rate ratio and entropy rise are very similar.
+As a result, Runge-Kutta does not introduce any artificial viscosity or additional smoothing.
+This is very obvious as it is a time-stepping scheme which increases temporal accuracy, and does not affect the spatial discretisation of the solver in any way.
 
 
-\subsection{Spacially varying timestamp}
+\subsection*{Spacially varying timestamp}
 
 Initially, a very conservative timestep was used, based on the smallest cell size and maximum speed in the domain.
 This was done to ensure stability, but it resulted in quite long runtimes that can be improved by varying the timestep based on local cell size and speed.
@@ -167,7 +169,7 @@ This is especially important for cases where mesh size and fluid velocities vary
     \setlength{\tabcolsep}{2pt}
     \caption{Residual averaging improvement performance.}
     \label{tab:spacially_varying_timestamp_performance}
-    \begin{tabular}{p{0.8cm} p{0.8cm} p{1.8cm} p{1.3cm} p{1.5cm} p{1.3cm}}
+    \begin{tabular}{p{0.8cm} p{0.8cm} p{1.8cm} p{1.3cm} p{1.5cm} p{1.2cm}}
         \toprule
         Max CFL & Min $sfac$ & Iterations for convergence & CPU runtime (s) &
         Mass-flow ratio & Entropy rise \\
@@ -178,8 +180,23 @@ This is especially important for cases where mesh size and fluid velocities vary
 \end{table}
 
 
-\subsection{Residual averaging}
+\subsection*{Residual averaging}
 
+The timestamps can be increased further by introducing a residual smoothing factor. As the CFL is increased above 
+stable range and the solution diverges, any residuals at any one grid point start to oscillate wildly, which can cause the solution to diverge. 
+By smoothing out these residuals, the oscillations are dampened and the solution can potentially converge at CFL values that would otherwise be too high.
+
+The instabilities of these residuals were dampened down the instability by smoothing the changes in the primary variables as in
+
+\begin{equation}
+    \begin{split}
+        \mathtt{d\_cell} &= \mathtt{(1-sfac\_res) * d\_cell +}\\
+                         &\quad \mathtt{sfac\_res * dcell\_avg}
+    \end{split}
+    \label{eq:sfac_res}
+\end{equation}
+
+where $dcell_{avg}$ is the average change of the four neighbouring cells.
 
 \begin{table}[!h]
     \centering
@@ -187,7 +204,7 @@ This is especially important for cases where mesh size and fluid velocities vary
     \setlength{\tabcolsep}{2pt}
     \caption{Residual averaging improvement performance.}
     \label{tab:residual_averaging_performance}
-    \begin{tabular}{p{0.8cm} p{0.8cm} p{1.8cm} p{1.3cm} p{1.5cm} p{1.3cm}}
+    \begin{tabular}{p{0.8cm} p{0.8cm} p{1.8cm} p{1.3cm} p{1.5cm} p{1.2cm}}
         \toprule
         Max CFL & Min $sfac$ & Iterations for convergence & CPU runtime (s) &
         Mass-flow ratio & Entropy rise \\
@@ -197,12 +214,15 @@ This is especially important for cases where mesh size and fluid velocities vary
     \end{tabular}
 \end{table}
 
-\subsection{Multigrid convergence acceleration}
+
+\hl{What happens to convergence, accuracy, and runtime if I do 5 times 0.1 vs 1 time 0.5?}
+
+\subsection*{Multigrid convergence acceleration}
 
 Talk about how you decided to not continue with it for your extension, as it makes it harder for the extension to happen.
 
-\section{Extending the solver to real geometries and more advanced meshing}
+\section*{Extending the solver to real geometries and more advanced meshing}
 
-\section{Quantitative conclusions}
+\section*{Quantitative conclusions}
 
 \end{document}
