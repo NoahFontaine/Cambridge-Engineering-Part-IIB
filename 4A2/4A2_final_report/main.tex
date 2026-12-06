@@ -139,7 +139,7 @@ A positive effect of this much increased stability is that it allows for the cor
 \begin{figure}[!h]
     \centering
     \includegraphics[width=0.9\linewidth]{plots/contour_plots_corner_mach.png}
-    \caption{Mach number contours for the corner converged solution}
+    \caption{Mach number contours for the corner converged solution.}
     \label{fig:contours_corner_converged_solution}
 \end{figure}
 
@@ -189,14 +189,16 @@ As a result, iterations for convergence should decrease slightly. This was not s
 number of iterations needed for convergence are very similar to that of the basic solver.
 
 The spacially varying timestamp makes the solver slightly slower due $\mathtt{set\_timestamp.f90}$ being more 
-computationally expensive (as the timestamp $\mathtt{dt}$ is now an ($ni \times nj$ array as opposed to a scalar),
+computationally expensive (as the timestamp $\mathtt{dt}$ is now an ($ni \times nj$ array as opposed to a scalar)),
 and it being called every 10 steps as opposed to only once. However, that is not a big loss.
 
 \subsection*{Residual averaging}
 
-The timestamps can be increased further by introducing a residual smoothing factor. As the CFL is increased above 
+The maximum stable timestamp can be increased further by introducing a residual smoothing factor. As the CFL is increased above 
 stable range and the solution diverges, any residuals at any one grid point start to oscillate wildly, which can cause the solution to diverge. 
 By smoothing out these residuals, the oscillations are dampened and the solution can potentially converge at CFL values that would otherwise be too high.
+Since the spacial accuracy of the solution is not affected by the residuals, this method should not introduce any additional artificial viscosity or smoothing to the solution.
+The accuracy of the solution should remain the same, and the mass flow rate ratio and entropy rise should be similar to that of the basic solver.
 
 The instabilities of these residuals were dampened down the instability by smoothing the changes in the primary variables as in
 
@@ -216,24 +218,110 @@ where $dcell_{avg}$ is the average change of the four neighbouring cells.
     \setlength{\tabcolsep}{2pt}
     \caption{Residual averaging improvement performance.}
     \label{tab:residual_averaging_performance}
-    \begin{tabular}{p{0.8cm} p{0.8cm} p{1.8cm} p{1.3cm} p{1.5cm} p{1.2cm}}
+    \begin{tabular}{p{1.6cm} p{0.7cm} p{0.7cm} p{1.2cm} p{1.0cm} p{1.5cm} p{1.0cm}}
         \toprule
-        Max CFL & Min $sfac$ & Iterations for convergence & CPU runtime (s) &
+        Method & Max CFL & Min $sfac$ & Conv. iter. & CPU (s) &
         Mass-flow ratio & Entropy rise \\
         \midrule
-         &  & & &  & \\
+        \shortstack[l]{\texttt{sfac\_res}\\=0.5 (1$\times$)} & 1.15 & 0.09 & 2100 & 0.845 & 0.991 & 0.0086 \\
+        \shortstack[l]{\texttt{sfac\_res}\\=0.1 (5$\times$)} & 1.15 & 0.11 & 2100 & 1.286 & 0.991 & 0.0086 \\
         \bottomrule
     \end{tabular}
 \end{table}
 
+From \hl{show graph too} \cref{tab:residual_averaging_performance}, it can be seen that stability is improved.
+Maximum CFL number has increased to 1.15. Minimum value of smoothing factor $sfac$ however, is not affected for both residual smoothing methods.
 
-\hl{What happens to convergence, accuracy, and runtime if I do 5 times 0.1 vs 1 time 0.5?}
+Residual averaging does not seem to affect the accuracy of the solution, nor does it seem to add extra artificial viscosity and smoothing. 
+The mass flow rate ratio is slightly worse than in the basic solver case, but entropy rise is lower and better overall.
+These small effects can be attributed to the fact that the residuals are not completely 0 after 4000 iterations, and the solution is not fully converged.
+Provided the residuals are exactly 0 at convergence, the final steady-state solution will be of the same accuracy as the 
+basic solver.
+
+Using a lower $sfac\_res$ value of 0.1 multiple times does seem to change or improve the convergence speed, stability or accuracy of 
+the solver, but is more computationally expensive and slower than using a larger value of 0.5 once.
+
 
 \subsection*{Multigrid convergence acceleration}
 
 Talk about how you decided to not continue with it for your extension, as it makes it harder for the extension to happen.
 
 \section*{Extending the solver to real geometries and more advanced meshing}
+
+
+\subsection*{Default results}
+
+\subsubsection*{NACA 2412 airfoil}
+
+\begin{table}[!h]
+    \centering
+    \footnotesize
+    \caption{Lift-coefficient comparison for the NACA 2412 airfoil at an angle of attack of $\alpha = 0^{\circ}$.}
+    \label{tab:naca2412_lift_coefficient}
+    \begin{tabular}{ccc}
+        \toprule
+        Solver $C_L$ & Literature $C_L$ & Relative difference (\%) \\
+        \midrule
+        0.228 & 0.240-0.253 & $\approx 7.5$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The relative difference is calculated as
+$\lvert C_{L,\mathrm{solver}}-C_{L,\mathrm{lit}}\rvert/\lvert C_{L,\mathrm{lit}}\rvert \times 100\%$.
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=\linewidth]{plots/contour_plots_naca_cp.png}
+    \caption{Static Pressure coefficient for the NACA 2412 airfoil at an angle of attack of $\alpha = 0^{\circ}$.}
+    \label{fig:cp_contours_naca2412}
+\end{figure}
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=\linewidth]{plots/contour_plots_naca_p0_ratio.png}
+    \caption{Stagnation pressure ratio for the NACA 2412 airfoil at an angle of attack of $\alpha = 0^{\circ}$.}
+    \label{fig:stag_pressure_contours_naca2412}
+\end{figure}
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=\linewidth]{plots/convergence_plot_naca.png}
+    \caption{NACA 2412 convergence results at default parameters and $\alpha = 0^{\circ}$.}
+    \label{fig:conv_turbine}
+\end{figure}
+
+
+\subsubsection*{Turbine}
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=\linewidth]{plots/contour_plots_turbine_c_mach.png}
+    \caption{Mach number contours for the turbine.}
+    \label{fig:mach_contours_turbine}
+\end{figure}
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=\linewidth]{plots/contour_plots_turbine_c_cp.png}
+    \caption{Static pressure coefficient for the turbine flow.}
+    \label{fig:cp_contours_turbine}
+\end{figure}
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=\linewidth]{plots/contour_plots_turbine_c_entropy_rise.png}
+    \caption{Entropy generation from the turbine blade.}
+    \label{fig:entropy_contours_turbine}
+\end{figure}
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=\linewidth]{plots/convergence_plot_turbine_c.png}
+    \caption{Turbine convergence results at default parameters.}
+    \label{fig:conv_turbine}
+\end{figure}
+
 
 \section*{Quantitative conclusions}
 

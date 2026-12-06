@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.10.1)  6 DEC 2026 17:27
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.10.1)  6 DEC 2026 21:05
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -672,7 +672,14 @@ Package: ulem 2019/11/18
 \pgf@intersect@solutions=\count374
 )) (/usr/share/texlive/texmf-dist/tex/generic/pgfplots/libs/tikzlibrarypgfplots.fillbetween.code.tex (/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfcontrib/tikzlibraryfillbetween.code.tex (/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfcontrib/tikzlibrarydecorations.softclip.code.tex (/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfcontrib/pgflibraryfillbetween.code.tex))) (/usr/share/texlive/texmf-dist/tex/generic/pgfplots/libs/tikzlibrarypgfplots.decorations.softclip.code.tex))
 Package translations Info: No language package found. I am going to use `english' as default language. on input line 53.
- (build/main.aux)
+ (build/main.aux
+
+LaTeX Warning: Label `fig:conv_turbine' multiply defined.
+
+
+LaTeX Warning: Label `fig:conv_turbine@cref' multiply defined.
+
+)
 \openout1 = `main.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 53.
@@ -854,44 +861,118 @@ Underfull \hbox (badness 10000) in paragraph at lines 179--180
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 221--221
+Underfull \hbox (badness 10000) in paragraph at lines 223--223
 []|\OT1/cmr/m/n/8 Max
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 221--221
+Underfull \hbox (badness 10000) in paragraph at lines 223--223
 []|\OT1/cmr/m/n/8 Min
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 222--222
+Underfull \hbox (badness 10000) in paragraph at lines 223--223
+[]|\OT1/cmr/m/n/8 Conv.
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 223--223
+[]|\OT1/cmr/m/n/8 CPU
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 224--224
 []|\OT1/cmr/m/n/8 Mass-flow
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 222--223
+Overfull \hbox (1.65463pt too wide) in paragraph at lines 224--225
 []|\OT1/cmr/m/n/8 Entropy
  []
 
-[2 <./plots/contour_plots_corner_mach.png>] (build/main.aux)
+
+Overfull \hbox (3.95728pt too wide) in paragraph at lines 221--230
+ [][] 
+ []
+
+[2 <./plots/contour_plots_corner_mach.png>]
+<plots/contour_plots_naca_cp.png, id=27, 557.6835pt x 310.5201pt>
+File: plots/contour_plots_naca_cp.png Graphic file (type png)
+<use plots/contour_plots_naca_cp.png>
+Package pdftex.def Info: plots/contour_plots_naca_cp.png  used on input line 275.
+(pdftex.def)             Requested size: 243.12881pt x 135.37364pt.
+<plots/contour_plots_naca_p0_ratio.png, id=28, 552.1428pt x 310.5201pt>
+File: plots/contour_plots_naca_p0_ratio.png Graphic file (type png)
+<use plots/contour_plots_naca_p0_ratio.png>
+Package pdftex.def Info: plots/contour_plots_naca_p0_ratio.png  used on input line 282.
+(pdftex.def)             Requested size: 243.12881pt x 136.73349pt.
+
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+<plots/convergence_plot_naca.png, id=29, 607.7907pt x 456.9873pt>
+File: plots/convergence_plot_naca.png Graphic file (type png)
+<use plots/convergence_plot_naca.png>
+Package pdftex.def Info: plots/convergence_plot_naca.png  used on input line 289.
+(pdftex.def)             Requested size: 243.12881pt x 182.80562pt.
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+<plots/contour_plots_turbine_c_mach.png, id=30, 455.5419pt x 415.0707pt>
+File: plots/contour_plots_turbine_c_mach.png Graphic file (type png)
+<use plots/contour_plots_turbine_c_mach.png>
+Package pdftex.def Info: plots/contour_plots_turbine_c_mach.png  used on input line 299.
+(pdftex.def)             Requested size: 243.12881pt x 221.53177pt.
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+<plots/contour_plots_turbine_c_cp.png, id=31, 462.7689pt x 415.0707pt>
+File: plots/contour_plots_turbine_c_cp.png Graphic file (type png)
+<use plots/contour_plots_turbine_c_cp.png>
+Package pdftex.def Info: plots/contour_plots_turbine_c_cp.png  used on input line 306.
+(pdftex.def)             Requested size: 243.12881pt x 218.06737pt.
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+<plots/contour_plots_turbine_c_entropy_rise.png, id=32, 476.2593pt x 415.0707pt>
+File: plots/contour_plots_turbine_c_entropy_rise.png Graphic file (type png)
+<use plots/contour_plots_turbine_c_entropy_rise.png>
+Package pdftex.def Info: plots/contour_plots_turbine_c_entropy_rise.png  used on input line 313.
+(pdftex.def)             Requested size: 243.12881pt x 211.89224pt.
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+<plots/convergence_plot_turbine_c.png, id=33, 607.7907pt x 452.1693pt>
+File: plots/convergence_plot_turbine_c.png Graphic file (type png)
+<use plots/convergence_plot_turbine_c.png>
+Package pdftex.def Info: plots/convergence_plot_turbine_c.png  used on input line 320.
+(pdftex.def)             Requested size: 243.12881pt x 180.87831pt.
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+[3 <./plots/contour_plots_naca_cp.png> <./plots/contour_plots_naca_p0_ratio.png> <./plots/convergence_plot_naca.png> <./plots/contour_plots_turbine_c_mach.png>] [4 <./plots/contour_plots_turbine_c_cp.png> <./plots/contour_plots_turbine_c_entropy_rise.png> <./plots/convergence_plot_turbine_c.png>] (build/main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
+
+
+LaTeX Warning: There were multiply-defined labels.
+
  ) 
 Here is how much of TeX's memory you used:
- 35326 strings out of 469438
- 877961 string characters out of 5468410
- 1344368 words of memory out of 5000000
- 63441 multiletter control sequences out of 15000+600000
- 636842 words of font info for 78 fonts, out of 8000000 for 9000
+ 35392 strings out of 469438
+ 880535 string characters out of 5468410
+ 1344804 words of memory out of 5000000
+ 63506 multiletter control sequences out of 15000+600000
+ 637150 words of font info for 79 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
  99i,19n,108p,807b,545s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb>
-Output written on build/main.pdf (2 pages, 1070872 bytes).
+</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt8.pfb>
+Output written on build/main.pdf (4 pages, 4211910 bytes).
 PDF statistics:
- 67 PDF objects out of 1000 (max. 8388607)
- 40 compressed objects within 1 object stream
+ 112 PDF objects out of 1000 (max. 8388607)
+ 59 compressed objects within 1 object stream
  0 named destinations out of 1000 (max. 500000)
- 18 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 53 words of extra memory for PDF output out of 10000 (max. 10000000)
 
