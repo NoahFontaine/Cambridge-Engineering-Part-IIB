@@ -113,6 +113,9 @@ This method allows for a more dynamic and adaptive convergence check which can b
 \subsection*{Runge-Kutta scheme}
 
 To improve temporal accuracy and stability, a 4\textsuperscript{th} order Runge-Kutta scheme was implemented.
+For this, the changes in the primary variables were calculated over four sub-timestamps, with each new value added onto the
+initial step. The sub-timestamps were split unevenly: 1/4, 1/3, 1/2 and 1 of the overall timestamp.
+
 This method allows for larger time steps while maintaining stability, and increases the CFL number stable domain to a much higher value of 2.32, and the minimum smoothing factor to 0.01.
 
 \begin{table}[!h]
@@ -131,11 +134,11 @@ This method allows for larger time steps while maintaining stability, and increa
     \end{tabular}
 \end{table}
 
-A positive effect of this much increased stability is that it allows for the corner solution to converge at default CFL and $sfac$ values, something which the basic solver hasn't been able to do for any value.
+A positive effect of this much increased stability is that it allows for the corner solution to converge at default CFL and $sfac$ values (as seen in \cref{fig:contours_corner_converged_solution}), something which the basic solver hasn't been able to do for any value.
 
 \begin{figure}[!h]
     \centering
-    \placeholder{6cm}{4cm}{Converged corner solution}
+    \includegraphics[width=0.9\linewidth]{plots/contour_plots_corner_mach.png}
     \caption{Mach number contours for the corner converged solution}
     \label{fig:contours_corner_converged_solution}
 \end{figure}
@@ -151,16 +154,17 @@ This is very obvious as it is a time-stepping scheme which increases temporal ac
 
 \subsection*{Spacially varying timestamp}
 
-Initially, a very conservative timestep was used, based on the smallest cell size and maximum speed in the domain.
-This was done to ensure stability, but it resulted in quite long runtimes that can be improved by varying the timestep based on local cell size and speed.
-This is especially important for cases where mesh size and fluid velocities vary widely, such as the bump case where the cells near the bump are much smaller than those in the rest of the domain.
+Initially, for the basic solver a very conservative timestep was used, based on the smallest cell size and maximum speed in the domain.
+This was done to ensure stability, but it resulted in quite long runtimes that can be improved by varying the timestep
+based on local cell size and speed. This is especially bad in cases where mesh size and fluid velocities vary widely, 
+such as the bump case where the cells near the bump are much smaller than those in the rest of the domain.
 
+For this reason, if time accuracy is discarded, timestamps can be changed in different cells, as it depends on the local speed of sound, velocity, 
+and shortest edge of each cell. This still leads to relatively conservative $\mathtt{dt}$ values, as the cell flow velocity is
+not necessarily collinear to the shortest edge of each cell.
 
-\hl{how does this affect the stable CFL domain?}
-
-\hl{how does this affect the runtime?}
-
-\hl{how does this affect convergence?}
+The flow velocity and local speed of sound changing throughout the runs, $\mathtt{set\_timestamp.f90}$ was called every 10 steps,
+as opposed to only once in the basic solver. The flow velocities were taken as the average of the four neighbouring nodes.
 
 
 \begin{table}[!h]
@@ -174,11 +178,19 @@ This is especially important for cases where mesh size and fluid velocities vary
         Max CFL & Min $sfac$ & Iterations for convergence & CPU runtime (s) &
         Mass-flow ratio & Entropy rise \\
         \midrule
-         &  & & &  & \\
+        0.65 & 0.25 & 2100 & 0.947 & 1.010 & 0.0023 \\
         \bottomrule
     \end{tabular}
 \end{table}
 
+From \cref{tab:spacially_varying_timestamp_performance}, it can be seen that the maximum CFL number and smoothing factor have increased to 0.65, 
+and 0.25. This makes sense - the calculated timestamp is now less conservative and the solver is operating at an ``effectively'' higher CFL number.,
+As a result, iterations for convergence should decrease slightly. This was not seen, the
+number of iterations needed for convergence are very similar to that of the basic solver.
+
+The spacially varying timestamp makes the solver slightly slower due $\mathtt{set\_timestamp.f90}$ being more 
+computationally expensive (as the timestamp $\mathtt{dt}$ is now an ($ni \times nj$ array as opposed to a scalar),
+and it being called every 10 steps as opposed to only once. However, that is not a big loss.
 
 \subsection*{Residual averaging}
 
