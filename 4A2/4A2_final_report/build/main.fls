@@ -391,6 +391,11 @@ INPUT ./plots/convergence_plot_naca.png
 INPUT ./plots/convergence_plot_naca.png
 INPUT ./plots/convergence_plot_naca.png
 INPUT ./plots/convergence_plot_naca.png
+INPUT ./plots/cp_plot_naca.png
+INPUT ./plots/cp_plot_naca.png
+INPUT ./plots/cp_plot_naca.png
+INPUT ./plots/cp_plot_naca.png
+INPUT ./plots/cp_plot_naca.png
 INPUT ./plots/contour_plots_turbine_c_mach.png
 INPUT ./plots/contour_plots_turbine_c_mach.png
 INPUT ./plots/contour_plots_turbine_c_mach.png

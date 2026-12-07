@@ -210,7 +210,7 @@ The instabilities of these residuals were dampened down the instability by smoot
     \label{eq:sfac_res}
 \end{equation}
 
-where $dcell_{avg}$ is the average change of the four neighbouring cells.
+where $texttt{dcell_{avg}}$ is the average change of the four neighbouring cells.
 
 \begin{table}[!h]
     \centering
@@ -244,10 +244,23 @@ the solver, but is more computationally expensive and slower than using a larger
 
 \subsection*{Multigrid convergence acceleration}
 
-Talk about how you decided to not continue with it for your extension, as it makes it harder for the extension to happen.
+\hl{Talk about how you decided to not continue with it for your extension, as it makes it harder for the extension to happen.}
 
 \section*{Extending the solver to real geometries and more advanced meshing}
 
+The basic code can only solve a single block of mesh, which limits the complexity of geometries able to be analysed.
+To be able to solve the flow over more elaborate geometries and simulate external flows, the solver needs to be able to 
+handle multiple patches of meshes and join them correctly.
+
+For this, the grid $\mathtt{g}$ was changed from a $\mathtt{t\_grid}$ object to an $n$-dimensional array of $\mathtt{t\_grid}$ objects,
+with $n$ being the chosen number of meshes in the geometry.
+
+The grids were joined together by patches, where the primary variable values at the nodes of each side of the patch were averaged 
+and updated. As such, the gradient of the primary flow variable scalar fields, at the patches, normal to the block boundaries, are 
+by definition restricted to 0. If the mesh size is dense enough, this should not significantly affect the accuracy of the solution.
+
+Two different geometries were analysed: a NACA 2412 airfoil and a turbine blade. The NACA 2412 airfoil being a well-studied geometry, 
+it allowed for the solver results to be compared against existing interesting experimental data.
 
 \subsection*{Default results}
 
@@ -289,6 +302,13 @@ $\lvert C_{L,\mathrm{solver}}-C_{L,\mathrm{lit}}\rvert/\lvert C_{L,\mathrm{lit}}
     \includegraphics[width=\linewidth]{plots/convergence_plot_naca.png}
     \caption{NACA 2412 convergence results at default parameters and $\alpha = 0^{\circ}$.}
     \label{fig:conv_turbine}
+\end{figure}
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=\linewidth]{plots/cp_plot_naca.png}
+    \caption{$c_p$ for the NACA 2412 airfoil at $\alpha = 0^{\circ}$.}
+    \label{fig:cp_plot_naca}
 \end{figure}
 
 

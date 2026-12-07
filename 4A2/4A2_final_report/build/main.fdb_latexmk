@@ -1,7 +1,7 @@
 # Fdb version 4
-["pdflatex"] 1796591134.96998 "/home/noah-fontaine/Documents/Cambridge-Engineering-Part-IIB/4A2/4A2_final_report/main.tex" "build/main.pdf" "main" 1796591137.957 0
+["pdflatex"] 1796674839.12108 "/home/noah-fontaine/Documents/Cambridge-Engineering-Part-IIB/4A2/4A2_final_report/main.tex" "build/main.pdf" "main" 1796674842.4158 0
   "/etc/texmf/web2c/texmf.cnf" 1790865727.24332 475 c0e671620eb5563b2130f56340a5fde8 ""
-  "/home/noah-fontaine/Documents/Cambridge-Engineering-Part-IIB/4A2/4A2_final_report/main.tex" 1796591132.77003 14728 48c3efde776246a7e9211da4348e2264 ""
+  "/home/noah-fontaine/Documents/Cambridge-Engineering-Part-IIB/4A2/4A2_final_report/main.tex" 1796674838.9914 16075 3e99601d1452b707c4ee1ef6472d5c09 ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/ectt1000.tfm" 1136768653 1536 06717a2b50de47d4087ac0e6cd759455 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm" 1246382020 1004 54797486969f23fa377b128694d548df ""
@@ -231,16 +231,17 @@
   "/usr/share/texmf/web2c/texmf.cnf" 1769369718 41603 27f93b3067076450172040dcd57ca8b3 ""
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1791046959 5418024 d27383b0a8fadef44c19c8c5a157ff8e ""
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1790865739 2265701 40ed2a9e10dbad775521c8219db4e9ca ""
-  "build/main.aux" 1796591137.88019 4167 30fbe1140e555049f91a642a65fae066 "pdflatex"
-  "main.tex" 1796591132.77003 14728 48c3efde776246a7e9211da4348e2264 ""
+  "build/main.aux" 1796674842.33547 4445 a114ee5e80c109c2489d5fadccea3a0d "pdflatex"
+  "main.tex" 1796674838.9914 16075 3e99601d1452b707c4ee1ef6472d5c09 ""
   "plots/contour_plots_corner_mach.png" 1796554284.70092 935629 e82c10af4f65bf4172c5d15f92b0a7df ""
   "plots/contour_plots_naca_cp.png" 1796590298.39192 405668 ae3e8cf8156379cac06d7c70cab5d30e ""
-  "plots/contour_plots_naca_p0_ratio.png" 1796590352.15784 557957 1f78157b4f86a24d3db2b5e8d6d6d2e1 ""
+  "plots/contour_plots_naca_p0_ratio.png" 1796591204.90928 552432 142ddf3158094c864bfdff4104bfd403 ""
   "plots/contour_plots_turbine_c_cp.png" 1796590534.32936 511102 8a02f37d94dafb1f77ac53acf1ece0b1 ""
   "plots/contour_plots_turbine_c_entropy_rise.png" 1796590818.66679 508562 bc8a574dd018744052f02f3fd8efd04b ""
   "plots/contour_plots_turbine_c_mach.png" 1796590561.75025 600458 b6014385ce1bacfe775a7f71be65ce6b ""
   "plots/convergence_plot_naca.png" 1796590510.3977 268181 e68a3068ba23f2e89438e58db0624fe5 ""
   "plots/convergence_plot_turbine_c.png" 1796590643.29612 352067 b1f69ce8075fea242c59b59fecb6003c ""
+  "plots/cp_plot_naca.png" 1796668093.17925 226175 0f8b0c78e7da35678fb3e11256581902 ""
   (generated)
   "build/main.aux"
   "build/main.log"
