@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.10.1)  7 DEC 2026 20:20
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.10.1)  7 DEC 2026 21:36
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -602,11 +602,7 @@ Package: natbib 2010/09/13 8.31b (PWD, AO)
 \bibsep=\skip76
 LaTeX Info: Redefining \cite on input line 694.
 \c@NAT@ctr=\count361
-) (/usr/share/texlive/texmf-dist/tex/latex/cleveref/cleveref.sty
-Package: cleveref 2018/03/27 v0.21.4 Intelligent cross-referencing
-)
-==> First Aid for cleveref.sty applied!
-(/usr/share/texlive/texmf-dist/tex/latex/physics/physics.sty
+) (/usr/share/texlive/texmf-dist/tex/latex/physics/physics.sty
 Package: physics 
  (/usr/share/texlive/texmf-dist/tex/latex/l3packages/xparse/xparse.sty (/usr/share/texlive/texmf-dist/tex/latex/l3kernel/expl3.sty
 Package: expl3 2026-01-19 L3 programming layer (loader) 
@@ -670,60 +666,140 @@ Package: ulem 2019/11/18
 \ULdepth=\dimen369
 ) (/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryintersections.code.tex (/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryintersections.code.tex
 \pgf@intersect@solutions=\count374
-)) (/usr/share/texlive/texmf-dist/tex/generic/pgfplots/libs/tikzlibrarypgfplots.fillbetween.code.tex (/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfcontrib/tikzlibraryfillbetween.code.tex (/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfcontrib/tikzlibrarydecorations.softclip.code.tex (/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfcontrib/pgflibraryfillbetween.code.tex))) (/usr/share/texlive/texmf-dist/tex/generic/pgfplots/libs/tikzlibrarypgfplots.decorations.softclip.code.tex))
-Package translations Info: No language package found. I am going to use `english' as default language. on input line 53.
- (build/main.aux
-
-LaTeX Warning: Label `fig:conv_turbine' multiply defined.
-
-
-LaTeX Warning: Label `fig:conv_turbine@cref' multiply defined.
-
+)) (/usr/share/texlive/texmf-dist/tex/generic/pgfplots/libs/tikzlibrarypgfplots.fillbetween.code.tex (/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfcontrib/tikzlibraryfillbetween.code.tex (/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfcontrib/tikzlibrarydecorations.softclip.code.tex (/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfcontrib/pgflibraryfillbetween.code.tex))) (/usr/share/texlive/texmf-dist/tex/generic/pgfplots/libs/tikzlibrarypgfplots.decorations.softclip.code.tex)) (/usr/share/texlive/texmf-dist/tex/latex/hyperref/hyperref.sty
+Package: hyperref 2025-07-12 v7.01o Hypertext links for LaTeX
+ (/usr/share/texlive/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty
+Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
+) (/usr/share/texlive/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty
+Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
+) (/usr/share/texlive/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
+) (/usr/share/texlive/texmf-dist/tex/latex/hycolor/hycolor.sty
+Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
+) (/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
+Package: nameref 2025-06-21 v2.57 Cross-referencing by name of section
+ (/usr/share/texlive/texmf-dist/tex/latex/refcount/refcount.sty
+Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
+) (/usr/share/texlive/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
+ (/usr/share/texlive/texmf-dist/tex/latex/kvoptions/kvoptions.sty
+Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
+))
+\c@section@level=\count375
+) (/usr/share/texlive/texmf-dist/tex/generic/stringenc/stringenc.sty
+Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO)
 )
+\@linkdim=\dimen370
+\Hy@linkcounter=\count376
+\Hy@pagecounter=\count377
+ (/usr/share/texlive/texmf-dist/tex/latex/hyperref/pd1enc.def
+File: pd1enc.def 2025-07-12 v7.01o Hyperref: PDFDocEncoding definition (HO)
+Now handling font encoding PD1 ...
+... no UTF-8 mapping file for font encoding PD1
+) (/usr/share/texlive/texmf-dist/tex/generic/intcalc/intcalc.sty
+Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
+)
+\Hy@SavedSpaceFactor=\count378
+ (/usr/share/texlive/texmf-dist/tex/latex/hyperref/puenc.def
+File: puenc.def 2025-07-12 v7.01o Hyperref: PDF Unicode definition (HO)
+Now handling font encoding PU ...
+... no UTF-8 mapping file for font encoding PU
+)
+Package hyperref Info: Hyper figures OFF on input line 4195.
+Package hyperref Info: Link nesting OFF on input line 4200.
+Package hyperref Info: Hyper index ON on input line 4203.
+Package hyperref Info: Plain pages OFF on input line 4210.
+Package hyperref Info: Backreferencing OFF on input line 4215.
+Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
+Package hyperref Info: Bookmarks ON on input line 4462.
+\c@Hy@tempcnt=\count379
+LaTeX Info: Redefining \url on input line 4801.
+\XeTeXLinkMargin=\dimen371
+ (/usr/share/texlive/texmf-dist/tex/generic/bitset/bitset.sty
+Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
+ (/usr/share/texlive/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty
+Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO)
+))
+\Fld@menulength=\count380
+\Field@Width=\dimen372
+\Fld@charsize=\dimen373
+Package hyperref Info: Hyper figures OFF on input line 6078.
+Package hyperref Info: Link nesting OFF on input line 6083.
+Package hyperref Info: Hyper index ON on input line 6086.
+Package hyperref Info: backreferencing OFF on input line 6093.
+Package hyperref Info: Link coloring OFF on input line 6098.
+Package hyperref Info: Link coloring with OCG OFF on input line 6103.
+Package hyperref Info: PDF/A mode OFF on input line 6108.
+\Hy@abspage=\count381
+\c@Item=\count382
+\c@Hfootnote=\count383
+)
+Package hyperref Info: Driver (autodetected): hpdftex.
+ (/usr/share/texlive/texmf-dist/tex/latex/hyperref/hpdftex.def
+File: hpdftex.def 2025-07-12 v7.01o Hyperref driver for pdfTeX
+\Fld@listcount=\count384
+\c@bookmark@seq@number=\count385
+ (/usr/share/texlive/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+Package: rerunfilecheck 2025-06-21 v1.11 Rerun checks for auxiliary files (HO)
+ (/usr/share/texlive/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
+Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
+)
+Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 284.
+)
+\Hy@SectionHShift=\skip81
+) (/usr/share/texlive/texmf-dist/tex/latex/cleveref/cleveref.sty
+Package: cleveref 2018/03/27 v0.21.4 Intelligent cross-referencing
+Package cleveref Info: `hyperref' support loaded on input line 2370.
+LaTeX Info: Redefining \cref on input line 2370.
+LaTeX Info: Redefining \Cref on input line 2370.
+LaTeX Info: Redefining \crefrange on input line 2370.
+LaTeX Info: Redefining \Crefrange on input line 2370.
+LaTeX Info: Redefining \cpageref on input line 2370.
+LaTeX Info: Redefining \Cpageref on input line 2370.
+LaTeX Info: Redefining \cpagerefrange on input line 2370.
+LaTeX Info: Redefining \Cpagerefrange on input line 2370.
+LaTeX Info: Redefining \labelcref on input line 2370.
+LaTeX Info: Redefining \labelcpageref on input line 2370.
+)
+==> First Aid for cleveref.sty applied!
+Package translations Info: No language package found. I am going to use `english' as default language. on input line 54.
+(build/main.aux)
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 53.
-LaTeX Font Info:    ... okay on input line 53.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 53.
-LaTeX Font Info:    ... okay on input line 53.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 53.
-LaTeX Font Info:    ... okay on input line 53.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 53.
-LaTeX Font Info:    ... okay on input line 53.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 53.
-LaTeX Font Info:    ... okay on input line 53.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 53.
-LaTeX Font Info:    ... okay on input line 53.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 53.
-LaTeX Font Info:    ... okay on input line 53.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 54.
+LaTeX Font Info:    ... okay on input line 54.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 54.
+LaTeX Font Info:    ... okay on input line 54.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 54.
+LaTeX Font Info:    ... okay on input line 54.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 54.
+LaTeX Font Info:    ... okay on input line 54.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 54.
+LaTeX Font Info:    ... okay on input line 54.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 54.
+LaTeX Font Info:    ... okay on input line 54.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 54.
+LaTeX Font Info:    ... okay on input line 54.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 54.
+LaTeX Font Info:    ... okay on input line 54.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 54.
+LaTeX Font Info:    ... okay on input line 54.
  (/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count375
-\scratchdimen=\dimen370
+\scratchcounter=\count386
+\scratchdimen=\dimen374
 \scratchbox=\box91
-\nofMPsegments=\count376
-\nofMParguments=\count377
+\nofMPsegments=\count387
+\nofMParguments=\count388
 \everyMPshowfont=\toks60
-\MPscratchCnt=\count378
-\MPscratchDim=\dimen371
-\MPnumerator=\count379
-\makeMPintoPDFobject=\count380
+\MPscratchCnt=\count389
+\MPscratchDim=\dimen375
+\MPnumerator=\count390
+\makeMPintoPDFobject=\count391
 \everyMPtoPDFconversion=\toks61
 ) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
- (/usr/share/texlive/texmf-dist/tex/latex/grfext/grfext.sty
-Package: grfext 2019/12/03 v1.3 Manage graphics extensions (HO)
- (/usr/share/texlive/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty
-Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
-)) (/usr/share/texlive/texmf-dist/tex/latex/kvoptions/kvoptions.sty
-Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
- (/usr/share/texlive/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty
-Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
-))
 Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 485.
-Package grfext Info: Graphics extension search list:
-(grfext)             [.pdf,.png,.jpg,.mps,.jpeg,.jbig2,.jb2,.PDF,.PNG,.JPG,.JPEG,.JBIG2,.JB2,.eps]
-(grfext)             \AppendGraphicsExtensions on input line 504.
  (/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Live
 ))
@@ -762,6 +838,7 @@ File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Live
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
 Package caption Info: Begin \AtBeginDocument code.
+Package caption Info: hyperref package is loaded.
 Package caption Info: rotating package is loaded.
 Package caption Info: wrapfig package is loaded.
 Package caption Info: End \AtBeginDocument code.
@@ -781,58 +858,63 @@ Package siunitx Warning: Detected the "physics" package:
 (/usr/share/texlive/texmf-dist/tex/latex/translations/translations-basic-dictionary-english.trsl
 File: translations-basic-dictionary-english.trsl (english translation file `translations-basic-dictionary')
 )
-Package translations Info: loading dictionary `translations-basic-dictionary' for `english'. on input line 53.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 61.
+Package translations Info: loading dictionary `translations-basic-dictionary' for `english'. on input line 54.
+Package hyperref Info: Link coloring OFF on input line 54.
+ (build/main.out) (build/main.out)
+\@outlinefile=\write4
+\openout4 = `main.out'.
+
+LaTeX Font Info:    Trying to load font information for U+msa on input line 62.
  (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 61.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 62.
  (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
-Underfull \hbox (badness 10000) in paragraph at lines 75--75
+Underfull \hbox (badness 10000) in paragraph at lines 76--76
 []|\OT1/cmr/m/n/8 Max
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 75--75
-[]|\OT1/cmr/m/n/8 Min
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 76--76
-[]|\OT1/cmr/m/n/8 Mass-flow
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 76--77
-[]|\OT1/cmr/m/n/8 Entropy
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 129--129
-[]|\OT1/cmr/m/n/8 Max
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 129--129
 []|\OT1/cmr/m/n/8 Min
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 130--130
+Underfull \hbox (badness 10000) in paragraph at lines 77--77
 []|\OT1/cmr/m/n/8 Mass-flow
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 130--131
+Underfull \hbox (badness 10000) in paragraph at lines 77--78
 []|\OT1/cmr/m/n/8 Entropy
  []
 
-<plots/contour_plots_corner_mach.png, id=4, 396.0396pt x 456.7464pt>
+
+Underfull \hbox (badness 10000) in paragraph at lines 130--130
+[]|\OT1/cmr/m/n/8 Max
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 130--130
+[]|\OT1/cmr/m/n/8 Min
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 131--131
+[]|\OT1/cmr/m/n/8 Mass-flow
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 131--132
+[]|\OT1/cmr/m/n/8 Entropy
+ []
+
+<plots/contour_plots_corner_mach.png, id=8, 396.0396pt x 456.7464pt>
 File: plots/contour_plots_corner_mach.png Graphic file (type png)
 <use plots/contour_plots_corner_mach.png>
-Package pdftex.def Info: plots/contour_plots_corner_mach.png  used on input line 141.
+Package pdftex.def Info: plots/contour_plots_corner_mach.png  used on input line 142.
 (pdftex.def)             Requested size: 218.81444pt x 252.35428pt.
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
@@ -841,145 +923,161 @@ LaTeX Warning: `!h' float specifier changed to `!ht'.
 
 
 ]
-Underfull \hbox (badness 10000) in paragraph at lines 178--178
+Underfull \hbox (badness 10000) in paragraph at lines 179--179
 []|\OT1/cmr/m/n/8 Max
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 178--178
-[]|\OT1/cmr/m/n/8 Min
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 179--179
-[]|\OT1/cmr/m/n/8 Mass-flow
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 179--180
-[]|\OT1/cmr/m/n/8 Entropy
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 223--223
-[]|\OT1/cmr/m/n/8 Max
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 223--223
 []|\OT1/cmr/m/n/8 Min
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 223--223
-[]|\OT1/cmr/m/n/8 Conv.
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 223--223
-[]|\OT1/cmr/m/n/8 CPU
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 224--224
+Underfull \hbox (badness 10000) in paragraph at lines 180--180
 []|\OT1/cmr/m/n/8 Mass-flow
  []
 
 
-Overfull \hbox (1.65463pt too wide) in paragraph at lines 224--225
+Underfull \hbox (badness 10000) in paragraph at lines 180--181
 []|\OT1/cmr/m/n/8 Entropy
  []
 
 
-Overfull \hbox (3.95728pt too wide) in paragraph at lines 221--230
+Underfull \hbox (badness 10000) in paragraph at lines 224--224
+[]|\OT1/cmr/m/n/8 Max
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 224--224
+[]|\OT1/cmr/m/n/8 Min
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 224--224
+[]|\OT1/cmr/m/n/8 Conv.
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 224--224
+[]|\OT1/cmr/m/n/8 CPU
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 225--225
+[]|\OT1/cmr/m/n/8 Mass-flow
+ []
+
+
+Overfull \hbox (1.65463pt too wide) in paragraph at lines 225--226
+[]|\OT1/cmr/m/n/8 Entropy
+ []
+
+
+Overfull \hbox (3.95728pt too wide) in paragraph at lines 222--231
  [][] 
  []
 
 [2 <./plots/contour_plots_corner_mach.png>]
-<plots/contour_plots_naca_cp.png, id=27, 557.6835pt x 310.5201pt>
+<plots/contour_plots_naca_cp.png, id=42, 557.6835pt x 310.5201pt>
 File: plots/contour_plots_naca_cp.png Graphic file (type png)
 <use plots/contour_plots_naca_cp.png>
-Package pdftex.def Info: plots/contour_plots_naca_cp.png  used on input line 288.
+Package pdftex.def Info: plots/contour_plots_naca_cp.png  used on input line 272.
 (pdftex.def)             Requested size: 243.12881pt x 135.37364pt.
-<plots/contour_plots_naca_p0_ratio.png, id=28, 552.1428pt x 318.9516pt>
-File: plots/contour_plots_naca_p0_ratio.png Graphic file (type png)
-<use plots/contour_plots_naca_p0_ratio.png>
-Package pdftex.def Info: plots/contour_plots_naca_p0_ratio.png  used on input line 295.
-(pdftex.def)             Requested size: 243.12881pt x 140.4462pt.
-<plots/convergence_plot_naca.png, id=29, 607.7907pt x 456.9873pt>
-File: plots/convergence_plot_naca.png Graphic file (type png)
-<use plots/convergence_plot_naca.png>
-Package pdftex.def Info: plots/convergence_plot_naca.png  used on input line 302.
-(pdftex.def)             Requested size: 243.12881pt x 182.80562pt.
-<plots/cp_plot_naca.png, id=30, 679.0971pt x 447.8331pt>
+
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+<plots/cp_plot_naca.png, id=43, 679.0971pt x 447.8331pt>
 File: plots/cp_plot_naca.png Graphic file (type png)
 <use plots/cp_plot_naca.png>
-Package pdftex.def Info: plots/cp_plot_naca.png  used on input line 309.
+Package pdftex.def Info: plots/cp_plot_naca.png  used on input line 279.
 (pdftex.def)             Requested size: 243.12881pt x 160.33145pt.
 
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+<plots/contour_plots_naca_p0_ratio.png, id=48, 552.1428pt x 318.9516pt>
+File: plots/contour_plots_naca_p0_ratio.png Graphic file (type png)
+<use plots/contour_plots_naca_p0_ratio.png>
+Package pdftex.def Info: plots/contour_plots_naca_p0_ratio.png  used on input line 297.
+(pdftex.def)             Requested size: 243.12881pt x 140.4462pt.
+<plots/convergence_plot_naca.png, id=49, 607.7907pt x 456.9873pt>
+File: plots/convergence_plot_naca.png Graphic file (type png)
+<use plots/convergence_plot_naca.png>
+Package pdftex.def Info: plots/convergence_plot_naca.png  used on input line 306.
+(pdftex.def)             Requested size: 243.12881pt x 182.80562pt.
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-<plots/contour_plots_turbine_c_mach.png, id=31, 455.5419pt x 415.0707pt>
+[3 <./plots/contour_plots_naca_cp.png> <./plots/cp_plot_naca.png> <./plots/contour_plots_naca_p0_ratio.png>]
+<plots/contour_plots_turbine_c_mach.png, id=65, 455.5419pt x 415.0707pt>
 File: plots/contour_plots_turbine_c_mach.png Graphic file (type png)
 <use plots/contour_plots_turbine_c_mach.png>
-Package pdftex.def Info: plots/contour_plots_turbine_c_mach.png  used on input line 319.
+Package pdftex.def Info: plots/contour_plots_turbine_c_mach.png  used on input line 318.
 (pdftex.def)             Requested size: 243.12881pt x 221.53177pt.
-
-LaTeX Warning: `!h' float specifier changed to `!ht'.
-
-<plots/contour_plots_turbine_c_cp.png, id=32, 462.7689pt x 415.0707pt>
+<plots/contour_plots_turbine_c_cp.png, id=66, 462.7689pt x 415.0707pt>
 File: plots/contour_plots_turbine_c_cp.png Graphic file (type png)
 <use plots/contour_plots_turbine_c_cp.png>
-Package pdftex.def Info: plots/contour_plots_turbine_c_cp.png  used on input line 326.
+Package pdftex.def Info: plots/contour_plots_turbine_c_cp.png  used on input line 325.
 (pdftex.def)             Requested size: 243.12881pt x 218.06737pt.
+
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-<plots/contour_plots_turbine_c_entropy_rise.png, id=33, 476.2593pt x 415.0707pt>
+<plots/contour_plots_turbine_c_entropy_rise.png, id=67, 476.2593pt x 415.0707pt>
 File: plots/contour_plots_turbine_c_entropy_rise.png Graphic file (type png)
 <use plots/contour_plots_turbine_c_entropy_rise.png>
-Package pdftex.def Info: plots/contour_plots_turbine_c_entropy_rise.png  used on input line 333.
+Package pdftex.def Info: plots/contour_plots_turbine_c_entropy_rise.png  used on input line 332.
 (pdftex.def)             Requested size: 243.12881pt x 211.89224pt.
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-<plots/convergence_plot_turbine_c.png, id=34, 607.7907pt x 452.1693pt>
+<plots/convergence_plot_turbine_c.png, id=68, 607.7907pt x 452.1693pt>
 File: plots/convergence_plot_turbine_c.png Graphic file (type png)
 <use plots/convergence_plot_turbine_c.png>
-Package pdftex.def Info: plots/convergence_plot_turbine_c.png  used on input line 340.
+Package pdftex.def Info: plots/convergence_plot_turbine_c.png  used on input line 339.
 (pdftex.def)             Requested size: 243.12881pt x 180.87831pt.
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
 
-Underfull \vbox (badness 7925) has occurred while \output is active []
+LaTeX Warning: `!h' float specifier changed to `!ht'.
 
- [3 <./plots/contour_plots_naca_cp.png> <./plots/contour_plots_naca_p0_ratio.png> <./plots/convergence_plot_naca.png>] [4 <./plots/cp_plot_naca.png> <./plots/contour_plots_turbine_c_mach.png> <./plots/contour_plots_turbine_c_cp.png> <./plots/contour_plots_turbine_c_entropy_rise.png>] [5
 
- <./plots/convergence_plot_turbine_c.png>] (build/main.aux)
+Underfull \hbox (badness 1043) in paragraph at lines 365--367
+\OT1/cmr/m/n/10 The rel-a-tive dif-fer-ence is cal-cu-lated as $\OMS/cmsy/m/n/10 j\OML/cmm/m/it/10 C[] \OMS/cmsy/m/n/10 ^^@
+ []
+
+<plots/naca_cl_comparison.png, id=69, 656.6934pt x 440.3652pt>
+File: plots/naca_cl_comparison.png Graphic file (type png)
+<use plots/naca_cl_comparison.png>
+Package pdftex.def Info: plots/naca_cl_comparison.png  used on input line 370.
+(pdftex.def)             Requested size: 243.12881pt x 163.03336pt.
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+[4 <./plots/convergence_plot_naca.png> <./plots/contour_plots_turbine_c_mach.png> <./plots/contour_plots_turbine_c_cp.png> <./plots/contour_plots_turbine_c_entropy_rise.png>] [5
+
+ <./plots/convergence_plot_turbine_c.png> <./plots/naca_cl_comparison.png>] (build/main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
-
-
-LaTeX Warning: There were multiply-defined labels.
-
+Package rerunfilecheck Info: File `main.out' has not changed.
+(rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  ) 
 Here is how much of TeX's memory you used:
- 35401 strings out of 469438
- 880778 string characters out of 5468410
- 1344861 words of memory out of 5000000
- 63515 multiletter control sequences out of 15000+600000
+ 41475 strings out of 469438
+ 974088 string characters out of 5468410
+ 1486846 words of memory out of 5000000
+ 69509 multiletter control sequences out of 15000+600000
  637150 words of font info for 79 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
- 99i,19n,108p,807b,545s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt8.pfb>
-Output written on build/main.pdf (5 pages, 4401679 bytes).
+ 99i,19n,108p,807b,1029s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt8.pfb>
+Output written on build/main.pdf (5 pages, 4693180 bytes).
 PDF statistics:
- 117 PDF objects out of 1000 (max. 8388607)
- 61 compressed objects within 1 object stream
- 0 named destinations out of 1000 (max. 500000)
- 58 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 164 PDF objects out of 1000 (max. 8388607)
+ 103 compressed objects within 2 object streams
+ 23 named destinations out of 1000 (max. 500000)
+ 63 words of extra memory for PDF output out of 10000 (max. 10000000)
 
