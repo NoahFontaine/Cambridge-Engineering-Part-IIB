@@ -408,6 +408,16 @@ INPUT ./plots/contour_plots_corner_mach.png
 INPUT ./plots/contour_plots_corner_mach.png
 INPUT ./plots/contour_plots_corner_mach.png
 INPUT /var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map
+INPUT ./plots/timing_plot_RK1-RK4.png
+INPUT ./plots/timing_plot_RK1-RK4.png
+INPUT ./plots/timing_plot_RK1-RK4.png
+INPUT ./plots/timing_plot_RK1-RK4.png
+INPUT ./plots/timing_plot_RK1-RK4.png
+INPUT ./plots/convergence_plot_density_RK1-RK4.png
+INPUT ./plots/convergence_plot_density_RK1-RK4.png
+INPUT ./plots/convergence_plot_density_RK1-RK4.png
+INPUT ./plots/convergence_plot_density_RK1-RK4.png
+INPUT ./plots/convergence_plot_density_RK1-RK4.png
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmtt10.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmtt8.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmtt8.tfm
