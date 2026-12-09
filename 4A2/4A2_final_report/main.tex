@@ -225,6 +225,13 @@ The solver is slightly slower due $\mathtt{set\_timestamp.f90}$ being more
 computationally expensive (as the timestamp $\mathtt{dt}$ is now an ($ni \times nj$ array as opposed to a scalar)),
 and it being called every 10 steps as opposed to only once. However, that is not a big loss.
 
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=\linewidth]{plots/convergence_plot_spacially_varying_timestamp.png}
+    \caption{Density convergence with global and spacially varying timesteps, at the same CFL number.}
+    \label{fig:spacially_varying_timestamp_conv}
+\end{figure}
+
 Overall, the effects of spacially varying the timestep are quite small on simpler geometries such as the bump case. For the more complex
 turbine and NACA cases, it plays a bigger role as the cell sizes vary much more. For viscous, turbulent and boundary-layer analyses, where 
 cell sizes would potentially vary orders of magnitude more, varying the timestamp would greatly improve runtime.
@@ -247,7 +254,7 @@ The instabilities of these residuals were dampened down the instability by smoot
     \label{eq:sfac_res}
 \end{equation}
 
-where $texttt{dcell_{avg}}$ is the average change of the four neighbouring cells.
+where $\mathtt{dcell\_{avg}}$ is the average change of the four neighbouring cells.
 
 \begin{table}[!h]
     \centering
@@ -266,17 +273,31 @@ where $texttt{dcell_{avg}}$ is the average change of the four neighbouring cells
     \end{tabular}
 \end{table}
 
-From \hl{show graph too} \cref{tab:residual_averaging_performance}, it can be seen that stability is improved.
+From \cref{tab:residual_averaging_performance,fig:res_averaging_conv}, it can be seen that stability is slightly improved.
 Maximum CFL number has increased to 1.15. Minimum value of smoothing factor $sfac$ however, is not affected for both residual smoothing methods.
 
-Residual averaging does not seem to affect the accuracy of the solution, nor does it seem to add extra artificial viscosity and smoothing. 
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=\linewidth]{plots/convergence_plot_density_sfac_res.png}
+    \caption{Density convergence with varying $sfac_res$, at a CFL $=1.0$ and $sfac=0.2$.}
+    \label{fig:res_averaging_conv}
+\end{figure}
+
+Residual averaging does not seem to affect the accuracy of the solution, nor does it seem to add extra artificial viscosity and smoothing.
+The maximum residuals are clearly improved, but the average residuals are of similar values.
 The mass flow rate ratio is slightly worse than in the basic solver case, but entropy rise is lower and better overall.
 These small effects can be attributed to the fact that the residuals are not completely 0 after 4000 iterations, and the solution is not fully converged.
 Provided the residuals are exactly 0 at convergence, the final steady-state solution will be of the same accuracy as the 
 basic solver.
 
+Number of iterations to convergence is barely affected. Very high $sfac_res$ values reach the convergence criterion 1000 iterations quicker, but this is a 
+bad representation, as the pretty basic criterion is very sensitive to oscillation amplitudes and locations.
+
 Using a lower $sfac\_res$ value of 0.1 multiple times does seem to change or improve the convergence speed, stability or accuracy of 
 the solver, but is more computationally expensive and slower than using a larger value of 0.5 once.
+
+Overall, especially for the quite basic bump case, the residual averaging improvement does not yield much benefit, and slows down
+the solver significantly, especially when calling lower values multiple times as a crude implicit residual averaging method.
 
 
 \subsection*{Multigrid convergence acceleration}
@@ -303,10 +324,7 @@ by definition restricted to 0. If the mesh size is dense enough, this should not
 
 \hl{show patches and gradients?}
 
-\subsection*{Default parameters}
-
-
-\subsection*{Default convergence and flow field results}
+\subsection*{Optimizing parameters}
 
 \subsubsection*{NACA 2412 aerofoil}
 
@@ -331,18 +349,67 @@ A more detailed analysis of the lift coefficient is presented in \hyperref[sec:l
 
 There is a strong stagnation point at the leading edge of the aerofoil, and a weak stagnation point at the trailing edge.
 This latter point is not physcially accurate but a small indication of inviscid flow, which the solver assumes by using the Euler equations.
-However, the flow is not perfectly inviscid due to the presence of artificial viscosity. There is a small amount of entropy generation, which is shown by the decreases in 
+However, the flow is not perfectly inviscid due to the presence of artificial viscosity. There is a small amount of entropy generation, which can be equivalently shown by the decreases in 
 stagnation pressure along the surfaces in \cref{fig:stag_pressure_contours_naca}.
 
 
 \begin{figure}[!h]
     \centering
     \includegraphics[width=\linewidth]{plots/contour_plots_naca_p0_ratio.png}
-    \caption{Stagnation pressure ratio for the NACA 2412 aerofoil at an angle of attack of $\alpha = 0^{\circ}$.}
+    \caption{Stagnation pressure ratio for the NACA 2412 aerofoil at a CFL of 0.4 and $sfac=0.4$.}
     \label{fig:stag_pressure_contours_naca}
 \end{figure}
 
-\hl{explain why this is the case/How to reduce it!!!!}
+To reduce this undesirable effect and improve accuracy, a couple parameters can be tuned.
+Changing the CFL number does not affect the amount of artificial viscosity, as it is purely time-stepping parameter. Therefore, for speed efficiency,
+it was pushed as high as possible.
+However, pushing it too high requires a higher smoothing factor $sfac$ to keep the solver stable, and this parameter does have a notable impact on the accuracy.
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=\linewidth]{plots/sfac_sweep_naca.png}
+    \caption{Effect of smoothing factor on the lift coefficient of the aerofoil.}
+    \label{fig:sfac_on_cl}
+\end{figure}
+
+\Cref{fig:sfac_on_cl} implies that an increase in smoothing factor results in a decrease of $C_L$ at full convergence. But which is the correct results?
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=\linewidth]{plots/contour_plots_naca_p0_ratio_sfac_0_1.png}
+    \caption{Stagnation pressure ratio for the NACA 2412 aerofoil at a CFL of 0.4 and $sfac=0.1$.}
+    \label{fig:stag_pressure_contours_naca_sfac_0_1}
+\end{figure}
+
+\Cref{fig:stag_pressure_contours_naca_sfac_0_1,fig:sfac_on_entropy} show that decreasing $sfac$ reduces stagnation pressure loss on the surfaces of the aerofoil,
+, thereby shrinking entropy generation and having a positive effect on the correctness of the solver results.
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=\linewidth]{plots/naca_entropy_rise_vs_sfac.png}
+    \caption{Effect of smoothing factor on the flow's entropy rise.}
+    \label{fig:sfac_on_entropy}
+\end{figure}
+
+Therefore, to maintain a reasonable speed of convergence while still achieving good accuracy, a relatively low smoothing factor of 0.25 was used. This resulted
+in a maximum stable CFL of \hl{say how much}, which was what was run for the rest of the report.
+
+\begin{table}[!h]
+    \centering
+    \footnotesize
+    \setlength{\tabcolsep}{2pt}
+    \caption{Multi-mesh NACA aerofoil solver performance.}
+    \label{tab:naca_performance}
+    \begin{tabular}{p{0.8cm} p{0.8cm} p{1.8cm} p{1.3cm} p{1.5cm} p{1.2cm}}
+        \toprule
+        Max CFL & Min $sfac$ & Iterations for convergence & CPU runtime (s) &
+        Mass-flow ratio & Entropy rise \\
+        \midrule
+         &  &  &  &  &  \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
 
 \begin{figure}[!h]
     \centering
@@ -387,14 +454,23 @@ For similar values of CFL and $sfac$, the aerofoil case converges more slowly th
 As was the case for the aerofoil, the turbine flow also converges much more slowly than the simpler bump and bend cases.
 The convergence is also not as smooth, with the minimum residuals plateauing at a higher value than the aerofoil case.
 
+This is most likely due to the larger range of cell sizes, curved boundaries, and the more complex geometry in general - and is investigated
+in more detail in \hyperref[sec:quality_and_regularity_of_mesh].
+
 
 \phantomsection
 \subsection*{Lift coefficient investigation}\label{sec:lift_coefficient_investigation}
 
+The coefficient of lift was calculated by integrating the pressure coefficient along the top and bottom surfaces of the aerofoil.
+Graphically, it is represented by the area between the $c_p$ curves, as shown in \cref{fig:cp_plot_naca}.
+This was calculated at multiple angles of attack, and compared to literature values at different Reynolds numbers.
+
+Results are shown in \cref{tab:naca2412_lift_coefficient,fig:cl_comparison_naca}.
+
 \begin{table}[!h]
     \centering
     \footnotesize
-    \caption{Lift-coefficient comparison for the NACA 2412 aerofoil at an angle of attack of $\alpha = 0^{\circ}$.}
+    \caption{Lift-coefficient comparison for the NACA 2412 aerofoil \hl{remember to cite!!!!} at an angle of attack of $\alpha = 0^{\circ}$.}
     \label{tab:naca2412_lift_coefficient}
     \begin{tabular}{ccc}
         \toprule
@@ -416,7 +492,7 @@ $\lvert C_{L,\mathrm{solver}}-C_{L,\mathrm{lit}}\rvert/\lvert C_{L,\mathrm{lit}}
 \end{figure}
 
 
-\subsubsection*{Effect of quality and regularity of the mesh}
+\subsubsection*{Effect of quality and regularity of the mesh}\label{sec:quality_and_regularity_of_mesh}
 
 
 
