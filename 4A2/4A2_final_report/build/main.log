@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.10.1)  9 DEC 2026 22:51
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.10.1)  11 DEC 2026 17:34
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1009,17 +1009,17 @@ File: plots/convergence_plot_density_sfac_res.png Graphic file (type png)
 Package pdftex.def Info: plots/convergence_plot_density_sfac_res.png  used on input line 281.
 (pdftex.def)             Requested size: 243.12881pt x 180.87831pt.
 [3 <./plots/convergence_plot_spacially_varying_timestamp.png> <./plots/convergence_plot_density_sfac_res.png>]
-<plots/contour_plots_naca_cp.png, id=63, 557.6835pt x 310.5201pt>
+<plots/contour_plots_naca_cp.png, id=62, 557.6835pt x 310.5201pt>
 File: plots/contour_plots_naca_cp.png Graphic file (type png)
 <use plots/contour_plots_naca_cp.png>
 Package pdftex.def Info: plots/contour_plots_naca_cp.png  used on input line 333.
 (pdftex.def)             Requested size: 243.12881pt x 135.37364pt.
-<plots/cp_plot_naca.png, id=64, 679.0971pt x 447.8331pt>
+<plots/cp_plot_naca.png, id=63, 679.0971pt x 447.8331pt>
 File: plots/cp_plot_naca.png Graphic file (type png)
 <use plots/cp_plot_naca.png>
 Package pdftex.def Info: plots/cp_plot_naca.png  used on input line 340.
 (pdftex.def)             Requested size: 243.12881pt x 160.33145pt.
-<plots/contour_plots_naca_p0_ratio.png, id=69, 552.1428pt x 318.9516pt>
+<plots/contour_plots_naca_p0_ratio.png, id=68, 552.1428pt x 318.9516pt>
 File: plots/contour_plots_naca_p0_ratio.png Graphic file (type png)
 <use plots/contour_plots_naca_p0_ratio.png>
 Package pdftex.def Info: plots/contour_plots_naca_p0_ratio.png  used on input line 358.
@@ -1042,76 +1042,83 @@ Package pdftex.def Info: plots/contour_plots_naca_p0_ratio_sfac_0_1.png  used on
 <plots/naca_entropy_rise_vs_sfac.png, id=89, 489.5088pt x 346.896pt>
 File: plots/naca_entropy_rise_vs_sfac.png Graphic file (type png)
 <use plots/naca_entropy_rise_vs_sfac.png>
-Package pdftex.def Info: plots/naca_entropy_rise_vs_sfac.png  used on input line 389.
+Package pdftex.def Info: plots/naca_entropy_rise_vs_sfac.png  used on input line 392.
 (pdftex.def)             Requested size: 243.12881pt x 172.29364pt.
-
-Underfull \hbox (badness 10000) in paragraph at lines 405--405
+<plots/convergence_plot_naca.png, id=90, 607.7907pt x 456.9873pt>
+File: plots/convergence_plot_naca.png Graphic file (type png)
+<use plots/convergence_plot_naca.png>
+Package pdftex.def Info: plots/convergence_plot_naca.png  used on input line 402.
+(pdftex.def)             Requested size: 243.12881pt x 182.80562pt.
+<plots/convergence_plot_naca_high_cfl.png, id=92, 607.7907pt x 452.1693pt>
+File: plots/convergence_plot_naca_high_cfl.png Graphic file (type png)
+<use plots/convergence_plot_naca_high_cfl.png>
+Package pdftex.def Info: plots/convergence_plot_naca_high_cfl.png  used on input line 412.
+(pdftex.def)             Requested size: 243.12881pt x 180.87831pt.
+ [5 <./plots/contour_plots_naca_p0_ratio.png> <./plots/sfac_sweep_naca.png> <./plots/contour_plots_naca_p0_ratio_sfac_0_1.png> <./plots/naca_entropy_rise_vs_sfac.png> <./plots/convergence_plot_naca.png>]
+Underfull \hbox (badness 10000) in paragraph at lines 425--425
 []|\OT1/cmr/m/n/8 Max
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 405--405
-[]|\OT1/cmr/m/n/8 Min
+Underfull \hbox (badness 10000) in paragraph at lines 425--425
+[]|$\OML/cmm/m/it/8 sfac$
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 406--406
+Overfull \hbox (1.55751pt too wide) in paragraph at lines 425--425
+\OT1/cmr/m/n/8 (fixed)| 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 426--426
 []|\OT1/cmr/m/n/8 Mass-flow
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 406--407
+Underfull \hbox (badness 10000) in paragraph at lines 426--427
 []|\OT1/cmr/m/n/8 Entropy
  []
 
-<plots/convergence_plot_naca.png, id=90, 607.7907pt x 456.9873pt>
-File: plots/convergence_plot_naca.png Graphic file (type png)
-<use plots/convergence_plot_naca.png>
-Package pdftex.def Info: plots/convergence_plot_naca.png  used on input line 416.
-(pdftex.def)             Requested size: 243.12881pt x 182.80562pt.
-<plots/contour_plots_turbine_c_mach.png, id=91, 455.5419pt x 415.0707pt>
+<plots/contour_plots_turbine_c_mach.png, id=106, 455.5419pt x 415.0707pt>
 File: plots/contour_plots_turbine_c_mach.png Graphic file (type png)
 <use plots/contour_plots_turbine_c_mach.png>
-Package pdftex.def Info: plots/contour_plots_turbine_c_mach.png  used on input line 428.
+Package pdftex.def Info: plots/contour_plots_turbine_c_mach.png  used on input line 438.
 (pdftex.def)             Requested size: 243.12881pt x 221.53177pt.
-[5 <./plots/contour_plots_naca_p0_ratio.png> <./plots/sfac_sweep_naca.png> <./plots/contour_plots_naca_p0_ratio_sfac_0_1.png> <./plots/naca_entropy_rise_vs_sfac.png> <./plots/convergence_plot_naca.png>]
-<plots/contour_plots_turbine_c_cp.png, id=106, 462.7689pt x 415.0707pt>
-File: plots/contour_plots_turbine_c_cp.png Graphic file (type png)
-<use plots/contour_plots_turbine_c_cp.png>
-Package pdftex.def Info: plots/contour_plots_turbine_c_cp.png  used on input line 435.
-(pdftex.def)             Requested size: 243.12881pt x 218.06737pt.
 <plots/contour_plots_turbine_c_entropy_rise.png, id=107, 476.2593pt x 415.0707pt>
 File: plots/contour_plots_turbine_c_entropy_rise.png Graphic file (type png)
 <use plots/contour_plots_turbine_c_entropy_rise.png>
-Package pdftex.def Info: plots/contour_plots_turbine_c_entropy_rise.png  used on input line 442.
+Package pdftex.def Info: plots/contour_plots_turbine_c_entropy_rise.png  used on input line 452.
 (pdftex.def)             Requested size: 243.12881pt x 211.89224pt.
-
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
 <plots/convergence_plot_turbine_c.png, id=108, 607.7907pt x 452.1693pt>
 File: plots/convergence_plot_turbine_c.png Graphic file (type png)
 <use plots/convergence_plot_turbine_c.png>
-Package pdftex.def Info: plots/convergence_plot_turbine_c.png  used on input line 449.
+Package pdftex.def Info: plots/convergence_plot_turbine_c.png  used on input line 459.
 (pdftex.def)             Requested size: 243.12881pt x 180.87831pt.
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
 
-Underfull \vbox (badness 10000) has occurred while \output is active []
+LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-<plots/naca_cl_comparison.png, id=113, 656.6934pt x 440.3652pt>
+[6 <./plots/convergence_plot_naca_high_cfl.png> <./plots/contour_plots_turbine_c_mach.png> <./plots/contour_plots_turbine_c_entropy_rise.png> <./plots/convergence_plot_turbine_c.png>]
+<plots/contour_plots_naca_cp_alpha_15.png, id=130, 552.1428pt x 310.5201pt>
+File: plots/contour_plots_naca_cp_alpha_15.png Graphic file (type png)
+<use plots/contour_plots_naca_cp_alpha_15.png>
+Package pdftex.def Info: plots/contour_plots_naca_cp_alpha_15.png  used on input line 503.
+(pdftex.def)             Requested size: 243.12881pt x 136.73349pt.
+<plots/naca_cl_comparison.png, id=132, 656.6934pt x 440.3652pt>
 File: plots/naca_cl_comparison.png Graphic file (type png)
 <use plots/naca_cl_comparison.png>
-Package pdftex.def Info: plots/naca_cl_comparison.png  used on input line 489.
+Package pdftex.def Info: plots/naca_cl_comparison.png  used on input line 520.
 (pdftex.def)             Requested size: 243.12881pt x 163.03336pt.
 
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-[6 <./plots/contour_plots_turbine_c_mach.png> <./plots/contour_plots_turbine_c_cp.png> <./plots/contour_plots_turbine_c_entropy_rise.png> <./plots/convergence_plot_turbine_c.png>] [7
-
- <./plots/naca_cl_comparison.png>] (build/main.aux)
+[7 <./plots/contour_plots_naca_cp_alpha_15.png> <./plots/naca_cl_comparison.png>] (build/main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -1120,18 +1127,18 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  ) 
 Here is how much of TeX's memory you used:
- 41552 strings out of 469438
- 976998 string characters out of 5468410
+ 41562 strings out of 469438
+ 977436 string characters out of 5468410
  1495846 words of memory out of 5000000
- 69576 multiletter control sequences out of 15000+600000
+ 69585 multiletter control sequences out of 15000+600000
  637150 words of font info for 79 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
- 99i,19n,108p,807b,1056s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 99i,19n,108p,807b,1052s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt8.pfb>
-Output written on build/main.pdf (7 pages, 6110383 bytes).
+Output written on build/main.pdf (7 pages, 6412157 bytes).
 PDF statistics:
- 210 PDF objects out of 1000 (max. 8388607)
- 133 compressed objects within 2 object streams
- 33 named destinations out of 1000 (max. 500000)
- 98 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 217 PDF objects out of 1000 (max. 8388607)
+ 138 compressed objects within 2 object streams
+ 34 named destinations out of 1000 (max. 500000)
+ 103 words of extra memory for PDF output out of 10000 (max. 10000000)
 

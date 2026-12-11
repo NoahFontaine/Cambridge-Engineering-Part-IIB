@@ -279,7 +279,7 @@ Maximum CFL number has increased to 1.15. Minimum value of smoothing factor $sfa
 \begin{figure}[!h]
     \centering
     \includegraphics[width=\linewidth]{plots/convergence_plot_density_sfac_res.png}
-    \caption{Density convergence with varying $sfac_res$, at a CFL $=1.0$ and $sfac=0.2$.}
+    \caption{Density convergence with varying $sfac\_res$, at a CFL $=1.0$ and $sfac=0.2$.}
     \label{fig:res_averaging_conv}
 \end{figure}
 
@@ -348,9 +348,9 @@ From this, it is clear that the aerofoil is generating lift, as the pressure on 
 A more detailed analysis of the lift coefficient is presented in \hyperref[sec:lift_coefficient_investigation]{Lift coefficient investigation}.
 
 There is a strong stagnation point at the leading edge of the aerofoil, and a weak stagnation point at the trailing edge.
-This latter point is not physcially accurate but a small indication of inviscid flow, which the solver assumes by using the Euler equations.
-However, the flow is not perfectly inviscid due to the presence of artificial viscosity. There is a small amount of entropy generation, which can be equivalently shown by the decreases in 
-stagnation pressure along the surfaces in \cref{fig:stag_pressure_contours_naca}.
+This latter point is a small indication of inviscid flow, which the solver assumes by using the Euler equations.
+However, the flow is not perfectly inviscid due to the presence of artificial viscosity. There is a small amount of entropy generation, 
+which smooths the flow to follow the Kutta condition at the trailing edge, and can be equivalently shown by the decreases in stagnation pressure along the surfaces in \cref{fig:stag_pressure_contours_naca}.
 
 
 \begin{figure}[!h]
@@ -368,11 +368,11 @@ However, pushing it too high requires a higher smoothing factor $sfac$ to keep t
 \begin{figure}[!h]
     \centering
     \includegraphics[width=\linewidth]{plots/sfac_sweep_naca.png}
-    \caption{Effect of smoothing factor on the lift coefficient of the aerofoil.}
+    \caption{Effect of smoothing factor on the lift coefficient of the aerofoil for constant CFL of 0.4.}
     \label{fig:sfac_on_cl}
 \end{figure}
 
-\Cref{fig:sfac_on_cl} implies that an increase in smoothing factor results in a decrease of $C_L$ at full convergence. But which is the correct results?
+\Cref{fig:sfac_on_cl} implies that an increase in smoothing factor results in a decrease of $C_L$ at full convergence. But what is correct?
 
 \begin{figure}[!h]
     \centering
@@ -384,6 +384,9 @@ However, pushing it too high requires a higher smoothing factor $sfac$ to keep t
 \Cref{fig:stag_pressure_contours_naca_sfac_0_1,fig:sfac_on_entropy} show that decreasing $sfac$ reduces stagnation pressure loss on the surfaces of the aerofoil,
 , thereby shrinking entropy generation and having a positive effect on the correctness of the solver results.
 
+This is obvious, from the interim report it was obvious that the smoothing factor helped stability at the expense of accuracy. In the NACA case,
+smoothing the solution lessens the pressure difference between the top and bottom surfaces of the aerofoil, thereby reducing the calculated lift coefficient $C_L$.
+
 \begin{figure}[!h]
     \centering
     \includegraphics[width=\linewidth]{plots/naca_entropy_rise_vs_sfac.png}
@@ -391,8 +394,25 @@ However, pushing it too high requires a higher smoothing factor $sfac$ to keep t
     \label{fig:sfac_on_entropy}
 \end{figure}
 
-Therefore, to maintain a reasonable speed of convergence while still achieving good accuracy, a relatively low smoothing factor of 0.25 was used. This resulted
-in a maximum stable CFL of \hl{say how much}, which was what was run for the rest of the report.
+Therefore, to maintain a reasonable speed of convergence while still achieving good accuracy, a relatively low smoothing factor of 0.25 was used.
+The resultant maximum stable CFL was 2.21, which was run for the rest of the report.
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=\linewidth]{plots/convergence_plot_naca.png}
+    \caption{NACA 2412 convergence results with same parameters as the bump case and $\alpha = 0^{\circ}$.}
+    \label{fig:conv_naca}
+\end{figure}
+
+For the same values of CFL and $sfac$ as the bump case, the aerofoil case converges more slowly, by around a factor of 8.
+With the much increased CFL number and lower smoothing factor, this was reduced to 5100 as shown in \cref{fig:conv_naca_high_cfl}.
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=\linewidth]{plots/convergence_plot_naca_high_cfl.png}
+    \caption{NACA 2412 convergence results with optimized parameters and $\alpha = 0^{\circ}$.}
+    \label{fig:conv_naca_high_cfl}
+\end{figure}
 
 \begin{table}[!h]
     \centering
@@ -402,23 +422,13 @@ in a maximum stable CFL of \hl{say how much}, which was what was run for the res
     \label{tab:naca_performance}
     \begin{tabular}{p{0.8cm} p{0.8cm} p{1.8cm} p{1.3cm} p{1.5cm} p{1.2cm}}
         \toprule
-        Max CFL & Min $sfac$ & Iterations for convergence & CPU runtime (s) &
+        Max CFL & $sfac$ (fixed) & Iterations for convergence & CPU runtime (s) &
         Mass-flow ratio & Entropy rise \\
         \midrule
-         &  &  &  &  &  \\
+        2.21 & 0.25 & 5100 & 40.847 & 0.9998 & 0.00227 \\
         \bottomrule
     \end{tabular}
 \end{table}
-
-
-\begin{figure}[!h]
-    \centering
-    \includegraphics[width=\linewidth]{plots/convergence_plot_naca.png}
-    \caption{NACA 2412 convergence results at default parameters and $\alpha = 0^{\circ}$.}
-    \label{fig:conv_naca}
-\end{figure}
-
-For similar values of CFL and $sfac$, the aerofoil case converges more slowly than the more simple bump and bend cases, by around a factor of 8.
 
 
 \subsubsection*{Turbine}
@@ -430,12 +440,12 @@ For similar values of CFL and $sfac$, the aerofoil case converges more slowly th
     \label{fig:mach_contours_turbine}
 \end{figure}
 
-\begin{figure}[!h]
-    \centering
-    \includegraphics[width=\linewidth]{plots/contour_plots_turbine_c_cp.png}
-    \caption{Static pressure coefficient for the turbine flow.}
-    \label{fig:cp_contours_turbine}
-\end{figure}
+% \begin{figure}[!h]
+%     \centering
+%     \includegraphics[width=\linewidth]{plots/contour_plots_turbine_c_cp.png}
+%     \caption{Static pressure coefficient for the turbine flow.}
+%     \label{fig:cp_contours_turbine}
+% \end{figure}
 
 \begin{figure}[!h]
     \centering
@@ -455,7 +465,7 @@ As was the case for the aerofoil, the turbine flow also converges much more slow
 The convergence is also not as smooth, with the minimum residuals plateauing at a higher value than the aerofoil case.
 
 This is most likely due to the larger range of cell sizes, curved boundaries, and the more complex geometry in general - and is investigated
-in more detail in \hyperref[sec:quality_and_regularity_of_mesh].
+in more detail in \hyperref[sec:quality_and_regularity_of_mesh]{Effect of quality and regularity of the mesh}.
 
 
 \phantomsection
@@ -465,7 +475,7 @@ The coefficient of lift was calculated by integrating the pressure coefficient a
 Graphically, it is represented by the area between the $c_p$ curves, as shown in \cref{fig:cp_plot_naca}.
 This was calculated at multiple angles of attack, and compared to literature values at different Reynolds numbers.
 
-Results are shown in \cref{tab:naca2412_lift_coefficient,fig:cl_comparison_naca}.
+Results for an angle of attack of $\alpha = 0^{\circ}$ are shown in \cref{tab:naca2412_lift_coefficient,fig:cl_comparison_naca}.
 
 \begin{table}[!h]
     \centering
@@ -484,6 +494,27 @@ Results are shown in \cref{tab:naca2412_lift_coefficient,fig:cl_comparison_naca}
 The relative difference is calculated as
 $\lvert C_{L,\mathrm{solver}}-C_{L,\mathrm{lit}}\rvert/\lvert C_{L,\mathrm{lit}}\rvert \times 100\%$.
 
+Angles of attack can be adjusted by regenerating the mesh and rotating the aerofoil about its quarter-chord.
+Positive angles raise the leading edge, negative angles lowers it. \Cref{fig:cp_contours_naca_alpha_15} shows the pressure distribution 
+around the aerofoil rotated $10^{\circ}$.
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=\linewidth]{plots/contour_plots_naca_cp_alpha_15.png}
+    \caption{Pressure distribution around the aerofoil with $\alpha=15^{\circ}$.}
+    \label{fig:cp_contours_naca_alpha_15}
+\end{figure}
+
+The point of stagnation fore of the aerofoil moved from the leading edge to the underside surface, and is more smoothed out.
+The pressure coefficient distribution on the upper surface is far more negative than in \cref{fig:cp_contours_naca}.
+This is exactly what is predicted by modelling inviscid flow on a thin aerofoil.
+
+Angles of attack in the domain $\alpha \in \left[-16^{\circ}, 20^{\circ} \right]$ were swept, and the resulting calculated $C_L$
+values compared to values found in \hl{cite!!!!} at different Reynolds numbers (in the range $5 \times 10^{4} \le Re \le 1 \times 10^{6}$).
+It is important to note that the CFD solver using using the Euler equations, the flow does not have any physical viscosity. As a result, the
+solution depends on Mach number alone and Reynolds number for the solutions cannot be calculated (there are no actual length scales and the flow
+is assumed completely inviscid).
+
 \begin{figure}[!h]
     \centering
     \includegraphics[width=\linewidth]{plots/naca_cl_comparison.png}
@@ -491,11 +522,26 @@ $\lvert C_{L,\mathrm{solver}}-C_{L,\mathrm{lit}}\rvert/\lvert C_{L,\mathrm{lit}}
     \label{fig:cl_comparison_naca}
 \end{figure}
 
+It is observed that in the interval $\alpha \in \left[ -10, 10 \right]$, the CFD and experimental results closely match. In this linear region,
+the $C_L$ gain per degree of angle of attack is slightly underpredicted by the solver (around $8.5 \times 10^{-2}$ \unit{\per\degree} compared to
+$~9.75 \times 10^{-2}$ \unit{\per\degree} for experimental results). This is quite surprising - the CFD model contains boundary walls, which if too
+close should slightly overestimate the lift generated due to blockage ratio and ground effects, rather than underestimate it. 
+Furthermore, in inviscid flows, generated lift should be slightly higher than in viscous flow with a boundary layer. In viscous flows,
+the boundary layer grows with the length of the aerofoil which effecitvely reduces its camber and lift generated.
+
+However, at $\alpha = 0^{\circ}$, the CFD and experimental data are very well-correlated.
+
+At higher magnitudes of $\alpha$, CFD and experimental data start differing more significantly. Real viscous flows start separating, which stalls the 
+aerofoil and minimizes $C_L$. Inviscid flows do not have this phenomenon, as they cannot separate, which explains why the CFD results do not account
+for the stall behaviour (and $C_L$ becomes overestimated).
+
+ 
+
 
 \subsubsection*{Effect of quality and regularity of the mesh}\label{sec:quality_and_regularity_of_mesh}
 
 
-
+bla bal
 
 \section*{Quantitative conclusions}
 
