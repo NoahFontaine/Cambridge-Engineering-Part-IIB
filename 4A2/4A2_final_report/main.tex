@@ -326,7 +326,7 @@ by definition restricted to 0. If the mesh size is dense enough, this should not
 
 \subsection*{Optimizing parameters}
 
-\subsubsection*{NACA 2412 aerofoil}
+\subsubsection*{NACA 2412 aerofoil}\label{sec:NACA_aerofoil}
 
 \begin{figure}[!h]
     \centering
@@ -447,6 +447,11 @@ With the much increased CFL number and lower smoothing factor, this was reduced 
 %     \label{fig:cp_contours_turbine}
 % \end{figure}
 
+The boundary-layer-like behaviour around the surface of objects is also present in the turbine case.
+As was explained in \hyperref[sec:NACA_aerofoil]{NACA 2412 aerofoil}, this is one of the aftermaths of
+the smoothing factor, which adds artificial viscosity, increasing entropy generation around the surface of objects
+ and reducing pressure gradients.
+
 \begin{figure}[!h]
     \centering
     \includegraphics[width=\linewidth]{plots/contour_plots_turbine_c_entropy_rise.png}
@@ -529,19 +534,54 @@ close should slightly overestimate the lift generated due to blockage ratio and 
 Furthermore, in inviscid flows, generated lift should be slightly higher than in viscous flow with a boundary layer. In viscous flows,
 the boundary layer grows with the length of the aerofoil which effecitvely reduces its camber and lift generated.
 
+As explained in \hyperref[sec:NACA_aerofoil]{NACA 2412 aerofoil}, this is a sequel of the smoothing factor, which adds artificial viscosity and 
+reduces magnitudes of pressure gradients in the flow.
+
 However, at $\alpha = 0^{\circ}$, the CFD and experimental data are very well-correlated.
 
 At higher magnitudes of $\alpha$, CFD and experimental data start differing more significantly. Real viscous flows start separating, which stalls the 
 aerofoil and minimizes $C_L$. Inviscid flows do not have this phenomenon, as they cannot separate, which explains why the CFD results do not account
 for the stall behaviour (and $C_L$ becomes overestimated).
 
- 
-
-
 \subsubsection*{Effect of quality and regularity of the mesh}\label{sec:quality_and_regularity_of_mesh}
 
 
-bla bal
+
+% \begin{figure}
+%     \centering
+%     \includegraphics[width=\linewidth]{plots/naca_mesh_quality_skewness_detail.png}
+%     \caption{The effect of elliptic smoothing levels $\mathtt{nsmooth}$ on the skewness of the mesh near the leading edge.}
+%     \label{fig:naca_mesh_quality_skewness_color_plot}
+% \end{figure}
+
+
+\begin{figure*}
+    \centering
+    \includegraphics[width=\linewidth]{plots/naca_mesh_quality_skewness_detail_1_4.png}
+    \caption{The effect of elliptic smoothing levels $\mathtt{nsmooth}$ on the skewness of the mesh near the leading edge.}
+    \label{fig:naca_mesh_quality_skewness_color_plot}
+\end{figure*}
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=\linewidth]{plots/naca_skewness_cdf.png}
+    \caption{CDF plot of the skewness ratio of the mesh at varying $\mathtt{nsmooth}$ levels.}
+    \label{fig:naca_skewness}
+\end{figure}
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=\linewidth]{plots/naca_growth_ratio_cdf.png}
+    \caption{CDF plot of the growth ratio of the mesh at varying $\mathtt{nsmooth}$ levels.}
+    \label{fig:naca_growth_ratio}
+\end{figure}
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=\linewidth]{plots/naca_aspect_ratio_cdf.png}
+    \caption{CDF plot of the aspect ratio of the mesh at varying $\mathtt{nsmooth}$ levels.}
+    \label{fig:naca_aspect_ratio}
+\end{figure}
 
 \section*{Quantitative conclusions}
 
