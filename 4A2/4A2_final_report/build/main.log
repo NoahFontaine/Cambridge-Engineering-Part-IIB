@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.10.1)  11 DEC 2026 18:36
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.10.1)  11 DEC 2026 19:09
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1109,36 +1109,43 @@ Package pdftex.def Info: plots/naca_cl_comparison.png  used on input line 525.
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-<plots/naca_mesh_quality_skewness_detail_1_4.png, id=134, 1144.494pt x 313.0605pt>
+[7 <./plots/contour_plots_naca_cp_alpha_15.png> <./plots/naca_cl_comparison.png>]
+<plots/naca_mesh_quality_skewness_detail_1_4.png, id=143, 1144.494pt x 313.0605pt>
 File: plots/naca_mesh_quality_skewness_detail_1_4.png Graphic file (type png)
 <use plots/naca_mesh_quality_skewness_detail_1_4.png>
-Package pdftex.def Info: plots/naca_mesh_quality_skewness_detail_1_4.png  used on input line 560.
+Package pdftex.def Info: plots/naca_mesh_quality_skewness_detail_1_4.png  used on input line 569.
 (pdftex.def)             Requested size: 500.484pt x 136.90154pt.
-<plots/naca_skewness_cdf.png, id=135, 520.344pt x 375.804pt>
+
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+<plots/naca_skewness_cdf.png, id=144, 520.344pt x 375.804pt>
 File: plots/naca_skewness_cdf.png Graphic file (type png)
 <use plots/naca_skewness_cdf.png>
-Package pdftex.def Info: plots/naca_skewness_cdf.png  used on input line 567.
+Package pdftex.def Info: plots/naca_skewness_cdf.png  used on input line 579.
 (pdftex.def)             Requested size: 243.12881pt x 175.59573pt.
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-<plots/naca_growth_ratio_cdf.png, id=136, 520.344pt x 375.804pt>
+<plots/naca_growth_ratio_cdf.png, id=145, 520.344pt x 375.804pt>
 File: plots/naca_growth_ratio_cdf.png Graphic file (type png)
 <use plots/naca_growth_ratio_cdf.png>
-Package pdftex.def Info: plots/naca_growth_ratio_cdf.png  used on input line 574.
+Package pdftex.def Info: plots/naca_growth_ratio_cdf.png  used on input line 586.
 (pdftex.def)             Requested size: 243.12881pt x 175.59573pt.
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-<plots/naca_aspect_ratio_cdf.png, id=137, 520.344pt x 375.804pt>
+<plots/naca_aspect_ratio_cdf.png, id=146, 520.344pt x 375.804pt>
 File: plots/naca_aspect_ratio_cdf.png Graphic file (type png)
 <use plots/naca_aspect_ratio_cdf.png>
-Package pdftex.def Info: plots/naca_aspect_ratio_cdf.png  used on input line 581.
+Package pdftex.def Info: plots/naca_aspect_ratio_cdf.png  used on input line 593.
 (pdftex.def)             Requested size: 243.12881pt x 175.59573pt.
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-[7 <./plots/contour_plots_naca_cp_alpha_15.png> <./plots/naca_cl_comparison.png>] [8 <./plots/naca_mesh_quality_skewness_detail_1_4.png> <./plots/naca_skewness_cdf.png> <./plots/naca_growth_ratio_cdf.png> <./plots/naca_aspect_ratio_cdf.png>] (build/main.aux)
+[8
+
+] [9 <./plots/naca_mesh_quality_skewness_detail_1_4.png> <./plots/naca_skewness_cdf.png> <./plots/naca_growth_ratio_cdf.png> <./plots/naca_aspect_ratio_cdf.png>] (build/main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -1147,18 +1154,18 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  ) 
 Here is how much of TeX's memory you used:
- 41608 strings out of 469438
- 979010 string characters out of 5468410
+ 41609 strings out of 469438
+ 979016 string characters out of 5468410
  1495846 words of memory out of 5000000
  69626 multiletter control sequences out of 15000+600000
  637150 words of font info for 79 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
  99i,19n,108p,807b,1052s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt8.pfb>
-Output written on build/main.pdf (8 pages, 7902552 bytes).
+Output written on build/main.pdf (9 pages, 7904442 bytes).
 PDF statistics:
- 238 PDF objects out of 1000 (max. 8388607)
- 150 compressed objects within 2 object streams
- 39 named destinations out of 1000 (max. 500000)
+ 242 PDF objects out of 1000 (max. 8388607)
+ 153 compressed objects within 2 object streams
+ 40 named destinations out of 1000 (max. 500000)
  123 words of extra memory for PDF output out of 10000 (max. 10000000)
 

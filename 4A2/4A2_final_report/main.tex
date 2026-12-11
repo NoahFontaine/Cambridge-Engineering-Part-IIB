@@ -545,7 +545,16 @@ for the stall behaviour (and $C_L$ becomes overestimated).
 
 \subsubsection*{Effect of quality and regularity of the mesh}\label{sec:quality_and_regularity_of_mesh}
 
+Mesh quality and regularity plays a big role in performance of the solver. All smoothing factors used assume that nodes are equally spaced, and the 
+main finite-volume method used also assumes that the facets are evenly spaced apart. For the best spacial accuracy, cells must be completely orthogonal (with zero skewness)
+and of equal sizing. This is clearly not the case in any of the geometries analysed.
 
+Since both the errors of the finite-volume method and of the smoothing factors $\mathtt{sfac}, \mathtt{sfac_res}$ are affected by the mesh quality,
+both the spacial accuracy (quantified by the magnitude of the residuals) and the stability of the solution (how oscillatory the residuals are, and whether
+the solution converges or diverges) are also affected.
+
+In the $\mathtt{generate\_case.py}$ script which generates the mesh blocks around the aerofoil, there is a parameter responsible for the mesh regularity
+called $\mathtt{nsmooth}$. This can be tuned to alter the amount of elliptic grid smoothing in the mesh.
 
 % \begin{figure}
 %     \centering
@@ -555,12 +564,15 @@ for the stall behaviour (and $C_L$ becomes overestimated).
 % \end{figure}
 
 
-\begin{figure*}
+\begin{figure*}[!h]
     \centering
     \includegraphics[width=\linewidth]{plots/naca_mesh_quality_skewness_detail_1_4.png}
     \caption{The effect of elliptic smoothing levels $\mathtt{nsmooth}$ on the skewness of the mesh near the leading edge.}
     \label{fig:naca_mesh_quality_skewness_color_plot}
 \end{figure*}
+
+
+BLABLABLABLABLALBA
 
 \begin{figure}[!h]
     \centering
