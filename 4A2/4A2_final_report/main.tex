@@ -470,7 +470,7 @@ As was the case for the aerofoil, the turbine flow also converges much more slow
 The convergence is also not as smooth, with the minimum residuals plateauing at a higher value than the aerofoil case.
 
 This is most likely due to the larger range of cell sizes, curved boundaries, and the more complex geometry in general - and is investigated
-in more detail in \hyperref[sec:quality_and_regularity_of_mesh]{Effect of quality and regularity of the mesh}.
+in more detail in \hyperref[sec:quality_and_regularity_of_mesh]{Quality and regularity of the mesh}.
 
 
 \phantomsection
@@ -543,18 +543,21 @@ At higher magnitudes of $\alpha$, CFD and experimental data start differing more
 aerofoil and minimizes $C_L$. Inviscid flows do not have this phenomenon, as they cannot separate, which explains why the CFD results do not account
 for the stall behaviour (and $C_L$ becomes overestimated).
 
-\subsubsection*{Effect of quality and regularity of the mesh}\label{sec:quality_and_regularity_of_mesh}
+\subsubsection*{Quality and regularity of the mesh}\label{sec:quality_and_regularity_of_mesh}
 
-Mesh quality and regularity plays a big role in performance of the solver. All smoothing factors used assume that nodes are equally spaced, and the 
+Mesh quality and regularity in principle plays a big role in performance of the solver. All smoothing factors used assume that nodes are equally spaced, and the 
 main finite-volume method used also assumes that the facets are evenly spaced apart. For the best spacial accuracy, cells must be completely orthogonal (with zero skewness)
 and of equal sizing. This is clearly not the case in any of the geometries analysed.
 
 Since both the errors of the finite-volume method and of the smoothing factors $\mathtt{sfac}, \mathtt{sfac_res}$ are affected by the mesh quality,
 both the spacial accuracy (quantified by the magnitude of the residuals) and the stability of the solution (how oscillatory the residuals are, and whether
-the solution converges or diverges) are also affected.
+the solution converges or diverges) should be also affected.
 
 In the $\mathtt{generate\_case.py}$ script which generates the mesh blocks around the aerofoil, there is a parameter responsible for the mesh regularity
-called $\mathtt{nsmooth}$. This can be tuned to alter the amount of elliptic grid smoothing in the mesh.
+called $\mathtt{nsmooth}$. This parameter is a real positive number and can be tuned to alter the amount of elliptic grid smoothing in the mesh.
+
+The effect of $\mathtt{nsmooth}$ on the skewness, aspect ratio, and growth ratio of the cells was investigated to then establish its influence on 
+solution stability and accuracy.
 
 % \begin{figure}
 %     \centering
@@ -563,6 +566,7 @@ called $\mathtt{nsmooth}$. This can be tuned to alter the amount of elliptic gri
 %     \label{fig:naca_mesh_quality_skewness_color_plot}
 % \end{figure}
 
+\subsection*{Elliptic grid smoothing on cell skewness, aspect ratio and growth ratio}
 
 \begin{figure*}[!h]
     \centering
@@ -571,15 +575,39 @@ called $\mathtt{nsmooth}$. This can be tuned to alter the amount of elliptic gri
     \label{fig:naca_mesh_quality_skewness_color_plot}
 \end{figure*}
 
-
-BLABLABLABLABLALBA
-
 \begin{figure}[!h]
     \centering
     \includegraphics[width=\linewidth]{plots/naca_skewness_cdf.png}
     \caption{CDF plot of the skewness ratio of the mesh at varying $\mathtt{nsmooth}$ levels.}
     \label{fig:naca_skewness}
 \end{figure}
+
+The skewness of a \textbf{4 sided cell} is a measure of the orthogonality of each cell, of how much its internal angles deviate from the ideal value of $90^{\circ}$.
+It can be quantified using
+
+\begin{equation*}
+    S = \max \left( \frac{\theta_{max} - 90^{\circ}}{90^{\circ}}, \frac{90^{\circ} - \theta_{min}}{90^{\circ}} \right)
+\end{equation*}
+
+where the skewness $S \in [0,1[ $. A cell with a skewness of 0 is perfectly orthogonal, while a cell with a skewness of 1 collapses.
+
+\Cref{fig:naca_mesh_quality_skewness_color_plot,fig:naca_skewness} demonstrate the effect of increasing the elliptic grid smoothing coefficient on the 
+skewness of the cells close to the leading edge, and on its cumulative distribution function (CDF) in the whole mesh domain respectively.
+
+It is apparent that increasing $\mathtt{nsmooth}$ tends to increase cell skewness in general, particularly its mean and median. Moreover,
+it seems to smooth out skewness across neighbouring cells and mesh grids. In \cref{fig:naca_mesh_quality_skewness_color_plot}, when $\mathtt{nsmooth}$
+is relatively low, most cells are pretty orthogonal, with a few cells having very high skewness especially at vertex intersections between grids.
+As $\mathtt{nsmooth}$ increases, these corners with previously very high skewness get better, while neighbouring cells which were previously very orthogonal 
+start getting higher skewness factors.
+
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=\linewidth]{plots/naca_aspect_ratio_cdf.png}
+    \caption{CDF plot of the aspect ratio of the mesh at varying $\mathtt{nsmooth}$ levels.}
+    \label{fig:naca_aspect_ratio}
+\end{figure}
+
 
 \begin{figure}[!h]
     \centering
@@ -588,12 +616,12 @@ BLABLABLABLABLALBA
     \label{fig:naca_growth_ratio}
 \end{figure}
 
-\begin{figure}[!h]
-    \centering
-    \includegraphics[width=\linewidth]{plots/naca_aspect_ratio_cdf.png}
-    \caption{CDF plot of the aspect ratio of the mesh at varying $\mathtt{nsmooth}$ levels.}
-    \label{fig:naca_aspect_ratio}
-\end{figure}
+
+\subsection*{Elliptic grid smoothing on stability}
+
+
+\subsection*{Elliptic grid smoothing on accuracy}
+
 
 \section*{Quantitative conclusions}
 
