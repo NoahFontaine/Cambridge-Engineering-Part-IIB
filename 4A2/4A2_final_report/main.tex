@@ -28,8 +28,9 @@
 \usepackage[normalem]{ulem}
 \usetikzlibrary{intersections}
 \usepgfplotslibrary{fillbetween}
-\usepackage{hyperref}
+\usepackage[hidelinks]{hyperref}
 \usepackage{cleveref}
+\usepackage{dblfloatfix}
 
 \geometry{margin=2cm}
 \setlength{\columnsep}{0.5cm}
@@ -58,10 +59,31 @@
 \twocolumn[
 \maketitle
 \section*{Summary}
-\noindent Include difficulties, highlights, what was learned, and what could be improved in the future. \hl{talk about default CFL and $sfac$ parameters and values etc.}\vspace{3.5ex}
+% \noindent
+
+The basic 2-dimensional Euler solver was enhanced with three improvements to improve numerical accuracy, convergence speed, and stability: Runge-Kutta scheme, spacially varying timesteps, and residual smoothing.
+Runge-Kutta massively improved stability, which allowed for much higher CFL numbers (1.06 to 2.32) and lower smoothing factors (0.09 to 0.01) to be used, at the expense of CPU time.
+Spacially varying timesteps reduced the number of iterations needed for convergence and was especially important in more complex geometries where cell sizes vary widely.
+Residual averaging massively slowed down the solver, but did improve stability, which allowed for even higher CFL numbers to be used.
+
+\indent With all these improvements, and extending the solver to handle multi-mesh, complex geometries and external flows, its results on a 2412 NACA aerofoil were
+compared to experimental data.
+\textbf{Optimal CFL and $sfac$ values} of \textbf{2.21 and 0.25} respectively were determined and used.
+The lift coefficient $C_L$ values perfectly matched experimental data from \hl{cite}, with lift gain per incidence being 8\% underestimated for small angles of attacks.
+
+\indent Multi-grid convergence acceleration was also added as an initial improvement with the aim improving convergence speed, but it was very hard to integrate it
+with the full multi-mesh solver, so it was quickly removed.
+
+\indent The effects of the regularity and quality of the meshes around the aerofoil on numerical accuracy and stability were investigated, and elliptic grid smoothing was
+tuned to optimize these parameters.
+
+\indent Non-negligible amounts of artificial viscosity were still present in the solution, which was very difficult to reduce without negative effects on stability.
+This could be improved in the future by adding deferred correction.
+
+\vspace{3.5ex}
 ]
 
-\section*{Basic solver baseline performance}
+\section*{Basic solver baseline performance}\label{sec:basic_solver_baseline_performance}
 
 The basic solver analysed in the interim report showed the following performance:
 
@@ -82,16 +104,27 @@ The basic solver analysed in the interim report showed the following performance
 \end{table}
 
 For consistency the mass flow rate ratio, the outlet entropy rise, the number of iterations to convergence and 
-the total CPU runtime were all found at a constant CFL value and smoothing factors of 0.4.
+the total CPU runtime \textbf{for the bump case} were all found at a constant CFL value and smoothing factors of 0.4.
 
-\section*{Quantitative measure of convergence}
+For the whole report, the mass-flow ratio and the non-dimensional entropy rise in the flow were defined and calculated as
+% \vspace{-1em}
+\begin{align*}
+    \text{Mass-flow ratio} &= \frac{\dot{m}_{out}}{\dot{m}_{in}} \\
+    \text{Non-dim. entropy rise} &=
+    \frac{\gamma}{\gamma-1}\ln\left(\frac{T_{out}}{T_{in}}\right)
+    -\ln\left(\frac{p_{out}}{p_{in}}\right).
+\end{align*}
+
+These were used ways to more objectively quantify the accuracy of the solver. Since it is an Euler solver, ideally there flow is
+perfectly inviscid and there should be no entropy generation. Furthermore, it should be conservative, so the mass-flow ratio should be equal to 1.
+
+\section*{Quantitative measure and criteria of convergence}
 
 Assuming the calculations are stable and converge to a final solution, the basic solver has two ways of stopping.
 Either it has reached a predetermined maximum number of steps allowed, or the maximum and average residuals have 
 reached a desired tolerance, also predetermined.
-\hl{for space remove that first paragraph}
 
-This situation is not ideal for the following reason \hl{cite one of the conv figures}. As the solution converges, 
+This situation is not ideal for reasons that can be seen in \cref{fig:RK_conv}. As the solution converges, 
 residuals often decrease at a very quick initial rate, then abruptly plateau to their ``converged'' values. While the 
 code adjusts the residual tolerance for different CFL values, it is still very difficult to predefine a suitable tolerance value,
 especially for varying smoothing factors or number of cells.
@@ -100,25 +133,20 @@ Therefore, an alternative convergence criterion was applied. Interim residuals a
 If the difference between the two averages is less than a predetermined tolerance (by default 2\% of the previous residual), the solution is considered converged.
 This method allows for a more dynamic and adaptive convergence check which can better accommodate varying parameters, especially smoothing factors.
 
-\hl{state how this is a simple convergence method, and how it could be better}
+This is still a very basic and non-robust way of quantifying convergence. It is highly dependent on the span of residual oscillations, and the 
+300-step loop is still arbitrary. In the future, more convergence criteria could be added to make it more reliable.
 
 \section*{Improvements to the basic solver}
 
-1 to 2 pages on the discussion of this. Use bump or bend case.
-Talk about how RK improved stability for high CFL, and makes the corner case work.
-How did it affect the maximum stable CFL
-number, minimum smoothing, accuracy of the numerical results, convergence speed, runtime,
-etc.
-There is no need to describe the basic code, which was the subject of the interim report,
-only describe developments that you have made to it.
-
-\hl{talk about default parameters, how convergence and accuray are quantified etc}
+As specified in \hyperref[sec:basic_solver_baseline_performance]{Basic solver baseline performance}, for the bump case, the default
+value of CFL and $sfac$ used was 0.4. To investigate the stability domain, sweeps of CFL and smoothing factors were performed.
+In these sweeps, only 1 parameter was changed at a time, with the other parameter being constant at its default value of 0.4
 
 \subsection*{Runge-Kutta scheme}
 
 To improve temporal accuracy and stability, a 4\textsuperscript{th} order Runge-Kutta scheme was implemented.
-For this, the changes in the primary variables were calculated over four sub-timestamps, with each new value added onto the
-initial step. The sub-timestamps were split unevenly: 1/4, 1/3, 1/2 and 1 of the overall timestamp. With this, 4\textsuperscript{th}
+For this, the changes in the primary variables were calculated over four sub-timesteps, with each new value added onto the
+initial step. The sub-timesteps were split unevenly: 1/4, 1/3, 1/2 and 1 of the overall timestep. With this, 4\textsuperscript{th}
 order accuracy was achieved.
 
 As the time derivative estimates are much more accurate, this method allows for larger time steps while maintaining stability.
@@ -159,7 +187,7 @@ This is very obvious as it is a time-stepping scheme which increases temporal ac
 \begin{figure}[!h]
     \centering
     \includegraphics[width=0.9\linewidth]{plots/timing_plot_RK1-RK4.png}
-    \caption{CPU time per timestamp for different temporal orders.}
+    \caption{CPU time per timestep for different temporal orders.}
     \label{fig:RK_timing_plot}
 \end{figure}
 
@@ -181,21 +209,21 @@ Residuals in \cref{fig:RK_conv} are higher for higher temporal orders, but is ju
 results in almost identical residual sizes. This further exhibits its complete lack of influence on accuracy.
 
 
-\subsection*{Spacially varying timestamp}
+\subsection*{Spacially varying timestep}
 
 Initially, the basic solver used a very conservative timestep based on the smallest cell size and maximum speed in the domain.
 This was done to ensure stability, but it resulted in quite long runtimes. This can be improved by varying the timestep
 based on local cell size and speed, which can play an important role in cases where mesh size and fluid velocities vary widely, 
 such as the bump case where the cells near the bump are much smaller than those in the rest of the domain.
 
-Spacially changing the timestamp completely discarbs time accuracy, but this is not important in the steady-state cases analysed in
+Spacially changing the timestep completely discarbs time accuracy, but this is not important in the steady-state cases analysed in
 this report, since the flow-field is time-invariant.
 
-For this reason, timestamps can be changed in different cells, as it depends  by making it depend on the local speed of sound, velocity, 
+For this reason, timesteps can be changed in different cells, as it depends  by making it depend on the local speed of sound, velocity, 
 and shortest edge of each cell. This still leads to relatively conservative $\mathtt{dt}$ values, as the cell flow velocity is
 not necessarily collinear to the shortest edge of each cell.
 
-The flow velocity and local speed of sound changing throughout the runs, $\mathtt{set\_timestamp.f90}$ was called every 10 steps,
+The flow velocity and local speed of sound changing throughout the runs, $\mathtt{set\_timestep.f90}$ was called every 10 steps,
 as opposed to only once in the basic solver. The flow velocities were taken as the average of the four neighbouring nodes.
 
 
@@ -204,7 +232,7 @@ as opposed to only once in the basic solver. The flow velocities were taken as t
     \footnotesize
     \setlength{\tabcolsep}{2pt}
     \caption{Residual averaging improvement performance.}
-    \label{tab:spacially_varying_timestamp_performance}
+    \label{tab:spacially_varying_timestep_performance}
     \begin{tabular}{p{0.8cm} p{0.8cm} p{1.8cm} p{1.3cm} p{1.5cm} p{1.2cm}}
         \toprule
         Max CFL & Min $sfac$ & Iterations for convergence & CPU runtime (s) &
@@ -215,30 +243,30 @@ as opposed to only once in the basic solver. The flow velocities were taken as t
     \end{tabular}
 \end{table}
 
-From \cref{tab:spacially_varying_timestamp_performance}, it can be seen that the maximum CFL number has decreased to 0.65, and smoothing factor has increased 
-to 0.25. This makes sense - the calculated timestamp is now less conservative and the solver is operating at an ``effectively'' higher CFL number.,
+From \cref{tab:spacially_varying_timestep_performance}, it can be seen that the maximum CFL number has decreased to 0.65, and smoothing factor has increased 
+to 0.25. This makes sense - the calculated timestep is now less conservative and the solver is operating at an ``effectively'' higher CFL number.,
 As a result, iterations for convergence should decrease slightly. This was not seen, the
 number of iterations needed for convergence are very similar to that of the basic solver. An explanation is the relatively crude
 convergence criterion used, which only evaluates every 300 steps, and which is very dependant on local oscillations in the residuals.
 
-The solver is slightly slower due $\mathtt{set\_timestamp.f90}$ being more 
-computationally expensive (as the timestamp $\mathtt{dt}$ is now an ($ni \times nj$ array as opposed to a scalar)),
+The solver is slightly slower due $\mathtt{set\_timestep.f90}$ being more 
+computationally expensive (as the timestep $\mathtt{dt}$ is now an ($ni \times nj$ array as opposed to a scalar)),
 and it being called every 10 steps as opposed to only once. However, that is not a big loss.
 
 \begin{figure}[!h]
     \centering
-    \includegraphics[width=\linewidth]{plots/convergence_plot_spacially_varying_timestamp.png}
+    \includegraphics[width=\linewidth]{plots/convergence_plot_spacially_varying_timestep.png}
     \caption{Density convergence with global and spacially varying timesteps, at the same CFL number.}
-    \label{fig:spacially_varying_timestamp_conv}
+    \label{fig:spacially_varying_timestep_conv}
 \end{figure}
 
 Overall, the effects of spacially varying the timestep are quite small on simpler geometries such as the bump case. For the more complex
 turbine and NACA cases, it plays a bigger role as the cell sizes vary much more. For viscous, turbulent and boundary-layer analyses, where 
-cell sizes would potentially vary orders of magnitude more, varying the timestamp would greatly improve runtime.
+cell sizes would potentially vary orders of magnitude more, varying the timestep would greatly improve runtime.
 
 \subsection*{Residual averaging}
 
-The maximum stable timestamp can be increased further by introducing a residual smoothing factor. As the CFL is increased above 
+The maximum stable timestep can be increased further by introducing a residual smoothing factor. As the CFL is increased above 
 stable range and the solution diverges, any residuals at any one grid point start to oscillate wildly, which can cause the solution to diverge. 
 By smoothing out these residuals, the oscillations are dampened and the solution can potentially converge at CFL values that would otherwise be too high.
 Since the spacial accuracy of the solution is not affected by the residuals, this method should not introduce any additional artificial viscosity or smoothing to the solution.
@@ -290,7 +318,7 @@ These small effects can be attributed to the fact that the residuals are not com
 Provided the residuals are exactly 0 at convergence, the final steady-state solution will be of the same accuracy as the 
 basic solver.
 
-Number of iterations to convergence is barely affected. Very high $sfac_res$ values reach the convergence criterion 1000 iterations quicker, but this is a 
+Number of iterations to convergence is barely affected. Very high $sfac\_res$ values reach the convergence criterion 1000 iterations quicker, but this is a 
 bad representation, as the pretty basic criterion is very sensitive to oscillation amplitudes and locations.
 
 Using a lower $sfac\_res$ value of 0.1 multiple times does seem to change or improve the convergence speed, stability or accuracy of 
@@ -300,11 +328,20 @@ Overall, especially for the quite basic bump case, the residual averaging improv
 the solver significantly, especially when calling lower values multiple times as a crude implicit residual averaging method.
 
 
-\subsection*{Multigrid convergence acceleration}
+\subsection*{Multi-grid convergence acceleration}
 
-\hl{Talk about how you decided to not continue with it for your extension, as it makes it harder for the extension to happen.}
+In the hope of reducing the number of iterations required for convergence further, multiple mesh levels were used.
+At first, a coarse grid was used, the initial flow guess calculated, and the solver started until the convergence criterion fulfilled.
+Then, the nodes in the grid were interpolated and the number of cells doubled. The results of the coarse mesh was used as the flow guess for the denser
+mesh, and this was repeated twice.
 
-\section*{Extending the solver to real geometries and advanced meshing}
+While this default method did initially have very positive effects on convergence speed, this improvement was quickly abandoned and 
+not a lot of analysis was done to it, as it found to be incompatible with the multi-mesh extension in
+\hyperref[sec:extending_the_solver_to_real_geometries_and_advanced_meshing]{Extending the solver to real geometries and advanced meshing}.
+
+It was consequently decided not to continue on with this improvement.
+
+\section*{Extending the solver to real geometries and advanced meshing}\label{sec:extending_the_solver_to_real_geometries_and_advanced_meshing}
 
 The basic code can only solve a single block of mesh, which limits the complexity of geometries able to be analysed.
 To be able to solve the flow over more elaborate geometries and simulate external flows, the solver needs to be able to 
@@ -476,6 +513,8 @@ in more detail in \hyperref[sec:quality_and_regularity_of_mesh]{Quality and regu
 \phantomsection
 \subsection*{Lift coefficient investigation}\label{sec:lift_coefficient_investigation}
 
+\hl{how is CL calculated?}
+
 The coefficient of lift was calculated by integrating the pressure coefficient along the top and bottom surfaces of the aerofoil.
 Graphically, it is represented by the area between the $c_p$ curves, as shown in \cref{fig:cp_plot_naca}.
 This was calculated at multiple angles of attack, and compared to literature values at different Reynolds numbers.
@@ -489,15 +528,14 @@ Results for an angle of attack of $\alpha = 0^{\circ}$ are shown in \cref{tab:na
     \label{tab:naca2412_lift_coefficient}
     \begin{tabular}{ccc}
         \toprule
-        Solver $C_L$ & Literature $C_L$ & Relative difference (\%) \\
+        Solver $C_L$ & Literature $C_L$ \\
         \midrule
-        0.228 & 0.240-0.253 & $\approx 7.5$ \\
+        0.248 & 0.240-0.253 \\
         \bottomrule
     \end{tabular}
 \end{table}
 
-The relative difference is calculated as
-$\lvert C_{L,\mathrm{solver}}-C_{L,\mathrm{lit}}\rvert/\lvert C_{L,\mathrm{lit}}\rvert \times 100\%$.
+This shows very good agreement between CFD data and experimental data at zero incidence.
 
 Angles of attack can be adjusted by regenerating the mesh and rotating the aerofoil about its quarter-chord.
 Positive angles raise the leading edge, negative angles lowers it. \Cref{fig:cp_contours_naca_alpha_15} shows the pressure distribution 
@@ -528,8 +566,8 @@ is assumed completely inviscid).
 \end{figure}
 
 It is observed that in the interval $\alpha \in \left[ -10, 10 \right]$, the CFD and experimental results closely match. In this linear region,
-the $C_L$ gain per degree of angle of attack is slightly underpredicted by the solver (around $8.5 \times 10^{-2}$ \unit{\per\degree} compared to
-$~9.75 \times 10^{-2}$ \unit{\per\degree} for experimental results). This is quite surprising - the CFD model contains boundary walls, which if too
+the $C_L$ gain per degree of angle of attack is slightly underpredicted by the solver (around $8.75 \times 10^{-2}$ \unit{\per\degree} compared to
+$~9.5 \times 10^{-2}$ \unit{\per\degree} for experimental results). This is quite surprising - the CFD model contains boundary walls, which if too
 close should slightly overestimate the lift generated due to blockage ratio and ground effects, rather than underestimate it. 
 Furthermore, in inviscid flows, generated lift should be slightly higher than in viscous flow with a boundary layer. In viscous flows,
 the boundary layer grows with the length of the aerofoil which effecitvely reduces its camber and lift generated.
@@ -545,11 +583,20 @@ for the stall behaviour (and $C_L$ becomes overestimated).
 
 \subsubsection*{Quality and regularity of the mesh}\label{sec:quality_and_regularity_of_mesh}
 
+
+\begin{figure*}[!h]
+    \centering
+    \includegraphics[width=\linewidth]{plots/naca_mesh_quality_skewness_detail_1_4.png}
+    \caption{The effect of elliptic smoothing levels $\mathtt{nsmooth}$ on the skewness of the mesh near the leading edge.}
+    \label{fig:naca_mesh_quality_skewness_color_plot}
+\end{figure*}
+
+
 Mesh quality and regularity in principle plays a big role in performance of the solver. All smoothing factors used assume that nodes are equally spaced, and the 
 main finite-volume method used also assumes that the facets are evenly spaced apart. For the best spacial accuracy, cells must be completely orthogonal (with zero skewness)
 and of equal sizing. This is clearly not the case in any of the geometries analysed.
 
-Since both the errors of the finite-volume method and of the smoothing factors $\mathtt{sfac}, \mathtt{sfac_res}$ are affected by the mesh quality,
+Since both the errors of the finite-volume method and of the smoothing factors $\mathtt{sfac}, \mathtt{sfac\_res}$ are affected by the mesh quality,
 both the spacial accuracy (quantified by the magnitude of the residuals) and the stability of the solution (how oscillatory the residuals are, and whether
 the solution converges or diverges) should be also affected.
 
@@ -567,13 +614,6 @@ solution stability and accuracy.
 % \end{figure}
 
 \subsection*{Elliptic grid smoothing on cell skewness, aspect ratio and growth ratio}
-
-\begin{figure*}[!h]
-    \centering
-    \includegraphics[width=\linewidth]{plots/naca_mesh_quality_skewness_detail_1_4.png}
-    \caption{The effect of elliptic smoothing levels $\mathtt{nsmooth}$ on the skewness of the mesh near the leading edge.}
-    \label{fig:naca_mesh_quality_skewness_color_plot}
-\end{figure*}
 
 \begin{figure}[!h]
     \centering
@@ -608,6 +648,24 @@ start getting higher skewness factors.
     \label{fig:naca_aspect_ratio}
 \end{figure}
 
+The aspect ratio of a cell ($AR$) is defined as the ratio of length its longest side to the length of its smallest side:
+
+\begin{equation*}
+    AR = \frac{L_{max}}{L_{min}}
+\end{equation*}
+
+The aspect ratio is by definition a number greater than or equal to 1. While high values are not necessarily bad, particularly in boundary-layer meshes
+and around surfaces to provide good wall-normal resolution, however they can have negative effects on numerical stability. Since the timestep
+was defined to be proportional to the shortest length of the cell, high aspect ratios can unecessarily restrict it to a very small number, thereby
+requiring excessively large number of iterations to converge to a solution.
+
+\Cref{fig:naca_aspect_ratio} shows the effect of increasing $\mathtt{nsmooth}$ on the CDF of the aspect ratio of the cells in the whole mesh.
+It can be deduced that elliptic grid smoothing tends to decrease the mean aspect ratio, and its variance too. Indeed, for $\mathtt{nsmooth} = 200$,
+there are less cells with aspect ratio in the range $1 \le AR \le 3$, but also considerably less cells in with aspect ratio $AR \ge 9$.
+
+Hence, elliptic smoothing seems to have generally positive effects on lowering the mean aspect ratio of cells, which could promote higher stability at 
+higher CFL numbers.
+
 
 \begin{figure}[!h]
     \centering
@@ -616,13 +674,96 @@ start getting higher skewness factors.
     \label{fig:naca_growth_ratio}
 \end{figure}
 
+The growth ratio ($GR$) measures how quickly the size of cells change between neighbouring cells. It was mathematically defined as
+
+\begin{equation*}
+    GR = \frac{\max \left( L_{avg}^{i,j}, L_{avg}^{i+1,j}, L_{avg}^{i,j+1}, L_{avg}^{i+1,j+1} \right)}{\min \left( L_{avg}^{i}, L_{avg}^{i+1}, L_{avg}^{i,j+1}, L_{avg}^{i+1,j+1} \right)}
+\end{equation*}
+
+where the vector $(i, j)$ is just the number of an individual cell.
+
+High growth ratios have a negative effect on numerical stability and accuracy for several reasons.
+First, large changes in cell size can cause flux calculations in $\mathtt{flux\_stencil.f90}$ to become more sensitive to interpolation errors,
+and therefore less precise. Second, as for higher aspect ratios, it can become more difficult for the solution to converge as it forces 
+more significant variations in local timestep values and accordingly increasing temporal accuracy errors.
+
+\Cref{fig:naca_growth_ratio} shows that adding elliptic smoothing tends to increase the variance of the cell growth ratio. Higher values of 
+$\mathtt{nsmooth}$ leads to slightly more cells with low growth ratios, but also a lot more cells with very high growth ratios. This is also 
+evident in \cref{fig:naca_mesh_quality_skewness_color_plot}, where elliptic smoothing seems to increase the size of corner cells at mesh patches
+greatly.
 
 \subsection*{Elliptic grid smoothing on stability}
 
+The effects of elliptic grid smoothing on cell skewness, aspect and grow ratios, as asserted in the previous section, have meaningful impacts on the
+stability of the solver. \Cref{fig:naca_max_stable_cfl_nsmooth,fig:naca_min_stable_sfac_nsmooth} display its impact on the maximum stable CFL number
+and minimum stable smoothing factor $sfac$ respectively.
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=\linewidth]{plots/naca_nsmooth_max_stable_cfl.png}
+    \caption{Maximum stable CFL number with varying elliptic cell smoothing $\mathtt{nsmooth}$.}
+    \label{fig:naca_max_stable_cfl_nsmooth}
+\end{figure}
+
+Unsurprisingly, as elliptic grid smoothing becomes more important, the CFL stable range worsens (for a constant smoothing factor value of $sfac = 0.25$),
+and by quite a considerable $53.2\%$.
+The main driver of this decrease in stability comes from the increase in mean cell skewness and therefore the geometric distortions that would increase
+errors in flux calculations.
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=\linewidth]{plots/naca_nsmooth_min_stable_sfac.png}
+    \caption{Minimun stable $sfac$ with varying elliptic cell smoothing $\mathtt{nsmooth}$.}
+    \label{fig:naca_min_stable_sfac_nsmooth}
+\end{figure}
+
+The minimum smoothing factor also increases with increasing $\mathtt{nsmooth}$, in line with decreasing stability. As for the CFL case, the increase
+in overall cell skewness most likely plays a big role in this, as the $sfac$ smoothing calculations assume that cells and nodes are equally spaced apart.
 
 \subsection*{Elliptic grid smoothing on accuracy}
 
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=\linewidth]{plots/naca_nsmooth_residuals.png}
+    \caption{Normalised residual values with varying elliptic cell smoothing $\mathtt{nsmooth}$.}
+    \label{fig:naca_nsmooth_residuals}
+\end{figure}
+
+In general, elliptic cell smoothing seems to make the results less accurate, as the average and maximum residuals increase for increasing values of $\mathtt{nsmooth}$.
+The only exception to this is at very low $\mathtt{nsmooth}$ numbers, where having no cell smoothing has a negative impact on spacial accuracy.
+
+This is interesting, and suggests that the solver benefits from small amounts of smoothing, probably close to the surface of the aerofoil or in the mesh patches. This
+is probably due to the fact that the aerofoil itself is a curved surface, so having perfectly square and orthogonal cells close to it is impossible.
 
 \section*{Quantitative conclusions}
+
+The basic solver analysed in the interim report was useful to simulate flows around simple geometries, but was relatively slow, inaccurate, and unstable.
+Modifications were made to boost its numerical accuracy, stability and convergence speed, while also allowing more complex meshes and geometries to be
+investigated.
+
+The Runge-Kutta method improved temporal accuracy and stability, which allowed much higher CFL numbers and lower smoothing factors to be used for the same
+spacial accuracy. However, it tended to slow down the solver.
+
+Spacially varying the timestep throughout the mesh restricted the CFL stable domain slightly but reduced the number of iterations for convergence. This was
+especially important for the NACA geometry where cell sizes and shape vary massively.
+
+Smoothing out the residuals by introducing a residual smoothing factor $sfac\_res$ increased stability even more and allowed for even higher CFL numbers,
+but slowed down the solver massively.
+
+\hl{talk about varying meshes}
+
+The solver was extended to handle more complex geometries and external flows, by having tolerating multiple meshes to be patched together.
+This allowed the regularity of the meshes (skewness, aspect ratio, and growth ratio) to be tuned to optimize stability and accuracy. It was found that
+elliptic grid smoothing, which generally improves growth and aspect ratio at the expense of skewness, is generally bad for both stability and numerical
+accuracy, but that a small amount is beneficial especially for curved surfaces.
+
+The CFD solver matches experimental data well for the NACA aerofoil at small angles of attacks, and its lift gain matches within 8\%. Being an Euler solver it does not account for
+stall at higher incidences.
+
+Non-negligible amounts of artificial viscosity were still present in the solution. The solver could be improved further by adding deferred correction,
+which would massively reduce entropy generation around the boundaries of the mesh and improve spacial accuracy. Physical viscosity could also be 
+accounted for to generate an accurate boundary layer and predict its potential separation along the aerofoil or the turbine. However, for this,
+the mesh around the surfaces need to be orders of magnitude smaller, and a truthful turbulence model used.
+
 
 \end{document}
