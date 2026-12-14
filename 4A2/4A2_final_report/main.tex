@@ -65,7 +65,7 @@
 
 The basic 2-dimensional Euler solver was enhanced with three improvements to improve numerical accuracy, convergence speed, and stability.
 Runge-Kutta massively improved stability, which allowed for much higher CFL numbers (1.06 to 2.32) and lower smoothing factors (0.09 to 0.01) at the expense of CPU time.
-Spacially varying timesteps reduced the number of iterations needed for convergence and was especially important in more complex geometries where cell sizes vary widely.
+Spatially varying timesteps reduced the number of iterations needed for convergence and was especially important in more complex geometries where cell sizes vary widely.
 Residual averaging massively slowed down the solver, but did improve stability and for higher CFL numbers to be used.
 \vspace{0.25em}\\
 \indent With all these improvements, and extending the solver to handle multi-mesh complex geometries and external flows, its results on a 2412 NACA aerofoil were
@@ -154,7 +154,7 @@ order accuracy was achieved.
 As the time derivative estimates are much more accurate, this method allows for larger time steps while maintaining stability.
 The 4\textsuperscript{th} order Runge-Kutta increases the CFL number stable domain to a much higher value of 2.32, and the minimum smoothing factor to 0.01.
 A sense of how the Runge-Kutta temporal accuracy affects the stability of the convergence can be seen in \cref{fig:RK_conv}, where higher orders
-reduce osciallions in the residuals.
+reduce oscillations in the residuals.
 
 
 \begin{table}[!htbp]
@@ -211,14 +211,14 @@ Residuals in \cref{fig:RK_conv} are higher for higher temporal orders, but is ju
 results in almost identical residual sizes. This further exhibits its complete lack of influence on accuracy.
 
 
-\subsection*{Spacially varying timestep}
+\subsection*{Spatially varying timestep}
 
 Initially, the basic solver used a very conservative timestep based on the smallest cell size and maximum speed in the domain.
 This was done to ensure stability, but it resulted in quite long runtimes. This can be improved by varying the timestep
 based on local cell size and speed, which can play an important role in cases where mesh size and fluid velocities vary widely, 
 such as the bump case where the cells near the bump are much smaller than those in the rest of the domain.
 
-Spacially changing the timestep completely discarbs time accuracy, but this is not important in the steady-state cases analysed in
+Spatially changing the timestep completely discards time accuracy, but this is not important in the steady-state cases analysed in
 this report, since the flow-field is time-invariant.
 
 For this reason, timesteps can be changed in different cells, as it depends  by making it depend on the local speed of sound, velocity, 
@@ -246,10 +246,10 @@ as opposed to only once in the basic solver. The flow velocities were taken as t
 \end{table}
 
 From \cref{tab:spacially_varying_timestep_performance}, it can be seen that the maximum CFL number has decreased to 0.65, and smoothing factor has increased 
-to 0.25. This makes sense - the calculated timestep is now less conservative and the solver is operating at an ``effectively'' higher CFL number.,
+to 0.25. This makes sense - the calculated timestep is now less conservative and the solver is operating at an ``effectively'' higher CFL number.
 As a result, iterations for convergence should decrease slightly. This was not seen, the
 number of iterations needed for convergence are very similar to that of the basic solver. An explanation is the relatively crude
-convergence criterion used, which only evaluates every 300 steps, and which is very dependant on local oscillations in the residuals.
+convergence criterion used, which only evaluates every 300 steps, and which is very dependent on local oscillations in the residuals.
 
 The solver is slightly slower due $\mathtt{set\_timestep.f90}$ being more 
 computationally expensive (as the timestep $\mathtt{dt}$ is now an ($ni \times nj$ array as opposed to a scalar)),
@@ -258,11 +258,11 @@ and it being called every 10 steps as opposed to only once. However, that is not
 \begin{figure}[!htbp]
     \centering
     \includegraphics[width=\linewidth]{plots/convergence_plot_spacially_varying_timestep.png}
-    \caption{Density convergence with global and spacially varying timesteps, at the same CFL number.}
+    \caption{Density convergence with global and spatially varying timesteps, at the same CFL number.}
     \label{fig:spacially_varying_timestep_conv}
 \end{figure}
 
-Overall, the effects of spacially varying the timestep are quite small on simpler geometries such as the bump case. For the more complex
+Overall, the effects of spatially varying the timestep are quite small on simpler geometries such as the bump case. For the more complex
 turbine and NACA cases, it plays a bigger role as the cell sizes vary much more. For viscous, turbulent and boundary-layer analyses, where 
 cell sizes would potentially vary orders of magnitude more, varying the timestep would greatly improve runtime.
 
@@ -271,7 +271,7 @@ cell sizes would potentially vary orders of magnitude more, varying the timestep
 The maximum stable timestep can be increased further by introducing a residual smoothing factor. As the CFL is increased above 
 stable range and the solution diverges, any residuals at any one grid point start to oscillate wildly, which can cause the solution to diverge. 
 By smoothing out these residuals, the oscillations are dampened and the solution can potentially converge at CFL values that would otherwise be too high.
-Since the spacial accuracy of the solution is not affected by the residuals, this method should not introduce any additional artificial viscosity or smoothing to the solution.
+Since the spatial accuracy of the solution is not affected by the residuals, this method should not introduce any additional artificial viscosity or smoothing to the solution.
 The accuracy of the solution should remain the same, and the mass flow rate ratio and entropy rise should be similar to that of the basic solver.
 
 The instabilities of these residuals were dampened down the instability by smoothing the changes in the primary variables as in
@@ -561,14 +561,14 @@ This is exactly what is predicted by modelling inviscid flow on a thin aerofoil.
 
 Angles of attack in the domain $\alpha \in \left[-16^{\circ}, 20^{\circ} \right]$ were swept, and the resulting calculated $C_L$
 values compared to the literature predictions listed by Airfoil Tools~\cite{airfoiltools_naca2412} at different Reynolds numbers (in the range $5 \times 10^{4} \le Re \le 1 \times 10^{6}$).
-It is important to note that the CFD solver using using the Euler equations, the flow does not have any physical viscosity. As a result, the
+It is important to note that the CFD solver uses the Euler equations and the flow does not have any physical viscosity. As a result, the
 solution depends on Mach number alone and Reynolds number for the solutions cannot be calculated (there are no actual length scales and the flow
 is assumed completely inviscid).
 
 \begin{figure}[!htbp]
     \centering
     \includegraphics[width=\linewidth]{plots/naca_cl_comparison.png}
-    \caption{Lift coefficient comparison between the CDF solver and~\cite{airfoiltools_naca2412} at different $Re$ .}
+    \caption{Lift coefficient comparison between the CFD solver and~\cite{airfoiltools_naca2412} at different $Re$.}
     \label{fig:cl_comparison_naca}
 \end{figure}
 
@@ -577,7 +577,7 @@ the $C_L$ gain per degree of angle of attack is slightly underpredicted by the s
 $~9.5 \times 10^{-2}$ \unit{\per\degree} for~\cite{airfoiltools_naca2412}). This is quite surprising - the CFD model contains boundary walls, which if too
 close should slightly overestimate the lift generated due to blockage ratio and ground effects, rather than underestimate it. 
 Furthermore, in inviscid flows, generated lift should be slightly higher than in viscous flow with a boundary layer. In viscous flows,
-the boundary layer grows with the length of the aerofoil which effecitvely reduces its camber and lift generated.
+the boundary layer grows with the length of the aerofoil which effectively reduces its camber and lift generated.
 
 As explained in \hyperref[sec:NACA_aerofoil]{NACA 2412 aerofoil}, this is a sequel of the smoothing factor, which adds artificial viscosity and 
 reduces magnitudes of pressure gradients in the flow.
@@ -600,11 +600,11 @@ for the stall behaviour (and $C_L$ becomes overestimated).
 
 
 Mesh quality and regularity in principle plays a big role in performance of the solver. All smoothing factors used assume that nodes are equally spaced, and the 
-main finite-volume method used also assumes that the facets are evenly spaced apart. For the best spacial accuracy, cells must be completely orthogonal (with zero skewness)
+main finite-volume method used also assumes that the facets are evenly spaced apart. For the best spatial accuracy, cells must be completely orthogonal (with zero skewness)
 and of equal sizing. This is clearly not the case in any of the geometries analysed.
 
 Since both the errors of the finite-volume method and of the smoothing factors $\mathtt{sfac}, \mathtt{sfac\_res}$ are affected by the mesh quality,
-both the spacial accuracy (quantified by the magnitude of the residuals) and the stability of the solution (how oscillatory the residuals are, and whether
+both the spatial accuracy (quantified by the magnitude of the residuals) and the stability of the solution (how oscillatory the residuals are, and whether
 the solution converges or diverges) should be also affected.
 
 In the $\mathtt{generate\_case.py}$ script which generates the mesh blocks around the aerofoil, there is a parameter responsible for the mesh regularity
@@ -663,7 +663,7 @@ The aspect ratio of a cell ($AR$) is defined as the ratio of length its longest 
 
 The aspect ratio is by definition a number greater than or equal to 1. While high values are not necessarily bad, particularly in boundary-layer meshes
 and around surfaces to provide good wall-normal resolution, however they can have negative effects on numerical stability. Since the timestep
-was defined to be proportional to the shortest length of the cell, high aspect ratios can unecessarily restrict it to a very small number, thereby
+was defined to be proportional to the shortest length of the cell, high aspect ratios can unnecessarily restrict it to a very small number, thereby
 requiring excessively large number of iterations to converge to a solution.
 
 \Cref{fig:naca_aspect_ratio} shows the effect of increasing $\mathtt{nsmooth}$ on the CDF of the aspect ratio of the cells in the whole mesh.
@@ -721,7 +721,7 @@ errors in flux calculations.
 \begin{figure}[!htbp]
     \centering
     \includegraphics[width=\linewidth]{plots/naca_nsmooth_min_stable_sfac.png}
-    \caption{Minimun stable $sfac$ with varying elliptic cell smoothing $\mathtt{nsmooth}$.}
+    \caption{Minimum stable $sfac$ with varying elliptic cell smoothing $\mathtt{nsmooth}$.}
     \label{fig:naca_min_stable_sfac_nsmooth}
 \end{figure}
 
@@ -738,7 +738,7 @@ in overall cell skewness most likely plays a big role in this, as the $sfac$ smo
 \end{figure}
 
 In general, elliptic cell smoothing seems to make the results less accurate, as the average and maximum residuals increase for increasing values of $\mathtt{nsmooth}$.
-The only exception to this is at very low $\mathtt{nsmooth}$ numbers, where having no cell smoothing has a negative impact on spacial accuracy.
+The only exception to this is at very low $\mathtt{nsmooth}$ numbers, where having no cell smoothing has a negative impact on spatial accuracy.
 
 This is interesting, and suggests that the solver benefits from small amounts of smoothing, probably close to the surface of the aerofoil or in the mesh patches. This
 is probably due to the fact that the aerofoil itself is a curved surface, so having perfectly square and orthogonal cells close to it is impossible.
@@ -750,7 +750,7 @@ Modifications were made to boost its numerical accuracy, stability and convergen
 investigated.
 
 The Runge-Kutta method improved temporal accuracy and stability, which allowed much higher CFL numbers and lower smoothing factors to be used for the same
-spacial accuracy. However, it tended to slow down the solver.
+spatial accuracy. However, it tended to slow down the solver.
 
 Spacially varying the timestep throughout the mesh restricted the CFL stable domain slightly but reduced the number of iterations for convergence. This was
 especially important for the NACA geometry where cell sizes and shape vary massively.
@@ -770,7 +770,7 @@ The CFD solver matches experimental data well for the NACA aerofoil at small ang
 stall at higher incidences.
 
 Non-negligible amounts of artificial viscosity were still present in the solution. The solver could be improved further by adding deferred correction,
-which would massively reduce entropy generation around the boundaries of the mesh and improve spacial accuracy. Physical viscosity could also be 
+which would massively reduce entropy generation around the boundaries of the mesh and improve spatial accuracy. Physical viscosity could also be 
 accounted for to generate an accurate boundary layer and predict its potential separation along the aerofoil or the turbine. However, for this,
 the mesh around the surfaces need to be orders of magnitude smaller, and a truthful turbulence model used.
 
