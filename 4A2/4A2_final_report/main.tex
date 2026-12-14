@@ -31,6 +31,7 @@
 \usepackage[hidelinks]{hyperref}
 \usepackage{cleveref}
 \usepackage{dblfloatfix}
+\usepackage{cuted}
 
 \geometry{margin=2cm}
 \setlength{\columnsep}{0.5cm}
@@ -61,15 +62,15 @@
 \section*{Summary}
 % \noindent
 
-The basic 2-dimensional Euler solver was enhanced with three improvements to improve numerical accuracy, convergence speed, and stability: Runge-Kutta scheme, spacially varying timesteps, and residual smoothing.
-Runge-Kutta massively improved stability, which allowed for much higher CFL numbers (1.06 to 2.32) and lower smoothing factors (0.09 to 0.01) to be used, at the expense of CPU time.
+The basic 2-dimensional Euler solver was enhanced with three improvements to improve numerical accuracy, convergence speed, and stability.
+Runge-Kutta massively improved stability, which allowed for much higher CFL numbers (1.06 to 2.32) and lower smoothing factors (0.09 to 0.01) at the expense of CPU time.
 Spacially varying timesteps reduced the number of iterations needed for convergence and was especially important in more complex geometries where cell sizes vary widely.
-Residual averaging massively slowed down the solver, but did improve stability, which allowed for even higher CFL numbers to be used.
+Residual averaging massively slowed down the solver, but did improve stability and for higher CFL numbers to be used.
 
-\indent With all these improvements, and extending the solver to handle multi-mesh, complex geometries and external flows, its results on a 2412 NACA aerofoil were
+\indent With all these improvements, and extending the solver to handle multi-mesh complex geometries and external flows, its results on a 2412 NACA aerofoil were
 compared to experimental data.
 \textbf{Optimal CFL and $sfac$ values} of \textbf{2.21 and 0.25} respectively were determined and used.
-The lift coefficient $C_L$ values perfectly matched experimental data from \hl{cite}, with lift gain per incidence being 8\% underestimated for small angles of attacks.
+The lift coefficient $C_L$ values closely matched the values reported by~\cite{airfoiltools_naca2412}. Lift gain per incidence was 8\% underestimated for small angles of attacks.
 
 \indent Multi-grid convergence acceleration was also added as an initial improvement with the aim improving convergence speed, but it was very hard to integrate it
 with the full multi-mesh solver, so it was quickly removed.
@@ -77,7 +78,7 @@ with the full multi-mesh solver, so it was quickly removed.
 \indent The effects of the regularity and quality of the meshes around the aerofoil on numerical accuracy and stability were investigated, and elliptic grid smoothing was
 tuned to optimize these parameters.
 
-\indent Non-negligible amounts of artificial viscosity were still present in the solution, which was very difficult to reduce without negative effects on stability.
+\indent Non-negligible amounts of artificial viscosity were still present in the solution, which was very difficult to reduce without impeding on stability.
 This could be improved in the future by adding deferred correction.
 
 \vspace{3.5ex}
@@ -87,7 +88,7 @@ This could be improved in the future by adding deferred correction.
 
 The basic solver analysed in the interim report showed the following performance:
 
-\begin{table}[!h]
+\begin{table}[!htbp]
     \centering
     \footnotesize
     \setlength{\tabcolsep}{2pt}
@@ -155,7 +156,7 @@ A sense of how the Runge-Kutta temporal accuracy affects the stability of the co
 reduce osciallions in the residuals.
 
 
-\begin{table}[!h]
+\begin{table}[!htbp]
     \centering
     \footnotesize
     \setlength{\tabcolsep}{2pt}
@@ -173,7 +174,7 @@ reduce osciallions in the residuals.
 
 A positive effect of this much increased stability is that it allows for the corner solution to converge at default CFL and $sfac$ values (as seen in \cref{fig:contours_corner_converged_solution}), something which the basic solver hasn't been able to do for any value.
 
-\begin{figure}[!h]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.9\linewidth]{plots/contour_plots_corner_mach.png}
     \caption{Mach number contours for the corner converged solution.}
@@ -184,14 +185,14 @@ Accuracy is not affected by the Runge-Kutta scheme. The solution converges to th
 As a result, Runge-Kutta does not introduce any artificial viscosity or additional smoothing.
 This is very obvious as it is a time-stepping scheme which increases temporal accuracy, which does not affect accuracy in steady-state cases. It does not affect in any way the spatial discretisation of the solver in any way.
 
-\begin{figure}[!h]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.9\linewidth]{plots/timing_plot_RK1-RK4.png}
     \caption{CPU time per timestep for different temporal orders.}
     \label{fig:RK_timing_plot}
 \end{figure}
 
-\begin{figure}[!h]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.9\linewidth]{plots/convergence_plot_density_RK1-RK4.png}
     \caption{Density convergence plots at different RK temporal orders, at their maximum CFL number.}
@@ -227,7 +228,7 @@ The flow velocity and local speed of sound changing throughout the runs, $\matht
 as opposed to only once in the basic solver. The flow velocities were taken as the average of the four neighbouring nodes.
 
 
-\begin{table}[!h]
+\begin{table}[!htbp]
     \centering
     \footnotesize
     \setlength{\tabcolsep}{2pt}
@@ -253,7 +254,7 @@ The solver is slightly slower due $\mathtt{set\_timestep.f90}$ being more
 computationally expensive (as the timestep $\mathtt{dt}$ is now an ($ni \times nj$ array as opposed to a scalar)),
 and it being called every 10 steps as opposed to only once. However, that is not a big loss.
 
-\begin{figure}[!h]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=\linewidth]{plots/convergence_plot_spacially_varying_timestep.png}
     \caption{Density convergence with global and spacially varying timesteps, at the same CFL number.}
@@ -284,7 +285,7 @@ The instabilities of these residuals were dampened down the instability by smoot
 
 where $\mathtt{dcell\_{avg}}$ is the average change of the four neighbouring cells.
 
-\begin{table}[!h]
+\begin{table}[!htbp]
     \centering
     \footnotesize
     \setlength{\tabcolsep}{2pt}
@@ -304,7 +305,7 @@ where $\mathtt{dcell\_{avg}}$ is the average change of the four neighbouring cel
 From \cref{tab:residual_averaging_performance,fig:res_averaging_conv}, it can be seen that stability is slightly improved.
 Maximum CFL number has increased to 1.15. Minimum value of smoothing factor $sfac$ however, is not affected for both residual smoothing methods.
 
-\begin{figure}[!h]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=\linewidth]{plots/convergence_plot_density_sfac_res.png}
     \caption{Density convergence with varying $sfac\_res$, at a CFL $=1.0$ and $sfac=0.2$.}
@@ -350,7 +351,6 @@ handle multiple patches of meshes and join them correctly.
 Two different geometries were analysed: a NACA 2412 aerofoil and a turbine blade. The NACA 2412 aerofoil being a well-studied geometry, 
 it allowed for the solver results to be compared against existing interesting experimental data.
 
-\hl{show the meshes for both geometries}
 
 For this, the grid $\mathtt{g}$ was changed from a $\mathtt{t\_grid}$ object to an $n$-dimensional array of $\mathtt{t\_grid}$ objects,
 with $n$ being the chosen number of meshes in the geometry.
@@ -359,20 +359,29 @@ The grids were joined together by patches, where the primary variable values at 
 and updated. As such, the gradient of the primary flow variable scalar fields, at the patches, normal to the block boundaries, are 
 by definition restricted to 0. If the mesh size is dense enough, this should not significantly affect the accuracy of the solution.
 
-\hl{show patches and gradients?}
-
 \subsection*{Optimizing parameters}
 
 \subsubsection*{NACA 2412 aerofoil}\label{sec:NACA_aerofoil}
 
-\begin{figure}[!h]
+
+
+\Cref{fig:cp_contours_naca,fig:cp_plot_naca} show the static pressure coefficient contours around the aerofoil at an angle of attack of $\alpha = 0^{\circ}$.
+From this, it is clear that the aerofoil is generating lift, as the pressure on the upper surface is lower than that on the lower surface, especially toward the leading edge.
+A more detailed analysis of the lift coefficient is presented in \hyperref[sec:lift_coefficient_investigation]{Lift coefficient investigation}.
+
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=\linewidth]{plots/contour_plots_naca_cp.png}
     \caption{Static Pressure coefficient for the NACA 2412 aerofoil at an angle of attack of $\alpha = 0^{\circ}$.}
     \label{fig:cp_contours_naca}
 \end{figure}
 
-\begin{figure}[!h]
+There is a strong stagnation point at the leading edge of the aerofoil, and a weak stagnation point at the trailing edge.
+This latter point is a small indication of inviscid flow, which the solver assumes by using the Euler equations.
+However, the flow is not perfectly inviscid due to the presence of artificial viscosity. There is a small amount of entropy generation, 
+which smooths the flow to follow the Kutta condition at the trailing edge, and can be equivalently shown by the decreases in stagnation pressure along the surfaces in \cref{fig:stag_pressure_contours_naca}.
+
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=\linewidth]{plots/cp_plot_naca.png}
     \caption{$c_p$ for the NACA 2412 aerofoil at $\alpha = 0^{\circ}$.}
@@ -380,51 +389,46 @@ by definition restricted to 0. If the mesh size is dense enough, this should not
 \end{figure}
 
 
-\Cref{fig:cp_contours_naca,fig:cp_plot_naca} show the static pressure coefficient contours around the aerofoil at an angle of attack of $\alpha = 0^{\circ}$.
-From this, it is clear that the aerofoil is generating lift, as the pressure on the upper surface is lower than that on the lower surface, especially toward the leading edge.
-A more detailed analysis of the lift coefficient is presented in \hyperref[sec:lift_coefficient_investigation]{Lift coefficient investigation}.
 
-There is a strong stagnation point at the leading edge of the aerofoil, and a weak stagnation point at the trailing edge.
-This latter point is a small indication of inviscid flow, which the solver assumes by using the Euler equations.
-However, the flow is not perfectly inviscid due to the presence of artificial viscosity. There is a small amount of entropy generation, 
-which smooths the flow to follow the Kutta condition at the trailing edge, and can be equivalently shown by the decreases in stagnation pressure along the surfaces in \cref{fig:stag_pressure_contours_naca}.
-
-
-\begin{figure}[!h]
-    \centering
-    \includegraphics[width=\linewidth]{plots/contour_plots_naca_p0_ratio.png}
-    \caption{Stagnation pressure ratio for the NACA 2412 aerofoil at a CFL of 0.4 and $sfac=0.4$.}
-    \label{fig:stag_pressure_contours_naca}
-\end{figure}
 
 To reduce this undesirable effect and improve accuracy, a couple parameters can be tuned.
 Changing the CFL number does not affect the amount of artificial viscosity, as it is purely time-stepping parameter. Therefore, for speed efficiency,
 it was pushed as high as possible.
 However, pushing it too high requires a higher smoothing factor $sfac$ to keep the solver stable, and this parameter does have a notable impact on the accuracy.
 
-\begin{figure}[!h]
+
+
+\Cref{fig:sfac_on_cl} implies that an increase in smoothing factor results in a decrease of $C_L$ at full convergence. But what is correct?
+
+
+\Cref{fig:stag_pressure_contours_naca_sfac_0_1,fig:sfac_on_entropy} show that decreasing $sfac$ reduces stagnation pressure loss on the surfaces of the aerofoil,
+thereby shrinking entropy generation and having a positive effect on the correctness of the solver results.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\linewidth]{plots/contour_plots_naca_p0_ratio.png}
+    \caption{Stagnation pressure ratio for the NACA 2412 aerofoil at a CFL of 0.4 and $sfac=0.4$.}
+    \label{fig:stag_pressure_contours_naca}
+\end{figure}
+
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=\linewidth]{plots/sfac_sweep_naca.png}
     \caption{Effect of smoothing factor on the lift coefficient of the aerofoil for constant CFL of 0.4.}
     \label{fig:sfac_on_cl}
 \end{figure}
 
-\Cref{fig:sfac_on_cl} implies that an increase in smoothing factor results in a decrease of $C_L$ at full convergence. But what is correct?
+This is obvious. From the interim report it was apparent that the smoothing factor helped stability at the expense of accuracy. In the NACA case,
+smoothing the solution lessens the pressure difference between the top and bottom surfaces of the aerofoil, thereby reducing the calculated lift coefficient $C_L$.
 
-\begin{figure}[!h]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=\linewidth]{plots/contour_plots_naca_p0_ratio_sfac_0_1.png}
     \caption{Stagnation pressure ratio for the NACA 2412 aerofoil at a CFL of 0.4 and $sfac=0.1$.}
     \label{fig:stag_pressure_contours_naca_sfac_0_1}
 \end{figure}
 
-\Cref{fig:stag_pressure_contours_naca_sfac_0_1,fig:sfac_on_entropy} show that decreasing $sfac$ reduces stagnation pressure loss on the surfaces of the aerofoil,
-, thereby shrinking entropy generation and having a positive effect on the correctness of the solver results.
-
-This is obvious, from the interim report it was obvious that the smoothing factor helped stability at the expense of accuracy. In the NACA case,
-smoothing the solution lessens the pressure difference between the top and bottom surfaces of the aerofoil, thereby reducing the calculated lift coefficient $C_L$.
-
-\begin{figure}[!h]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=\linewidth]{plots/naca_entropy_rise_vs_sfac.png}
     \caption{Effect of smoothing factor on the flow's entropy rise.}
@@ -434,7 +438,7 @@ smoothing the solution lessens the pressure difference between the top and botto
 Therefore, to maintain a reasonable speed of convergence while still achieving good accuracy, a relatively low smoothing factor of 0.25 was used.
 The resultant maximum stable CFL was 2.21, which was run for the rest of the report.
 
-\begin{figure}[!h]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=\linewidth]{plots/convergence_plot_naca.png}
     \caption{NACA 2412 convergence results with same parameters as the bump case and $\alpha = 0^{\circ}$.}
@@ -444,14 +448,14 @@ The resultant maximum stable CFL was 2.21, which was run for the rest of the rep
 For the same values of CFL and $sfac$ as the bump case, the aerofoil case converges more slowly, by around a factor of 8.
 With the much increased CFL number and lower smoothing factor, this was reduced to 5100 as shown in \cref{fig:conv_naca_high_cfl}.
 
-\begin{figure}[!h]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=\linewidth]{plots/convergence_plot_naca_high_cfl.png}
     \caption{NACA 2412 convergence results with optimized parameters and $\alpha = 0^{\circ}$.}
     \label{fig:conv_naca_high_cfl}
 \end{figure}
 
-\begin{table}[!h]
+\begin{table}[!htbp]
     \centering
     \footnotesize
     \setlength{\tabcolsep}{2pt}
@@ -470,14 +474,7 @@ With the much increased CFL number and lower smoothing factor, this was reduced 
 
 \subsubsection*{Turbine}
 
-\begin{figure}[!h]
-    \centering
-    \includegraphics[width=\linewidth]{plots/contour_plots_turbine_c_mach.png}
-    \caption{Mach number contours for the turbine.}
-    \label{fig:mach_contours_turbine}
-\end{figure}
-
-% \begin{figure}[!h]
+% \begin{figure}[!htbp]
 %     \centering
 %     \includegraphics[width=\linewidth]{plots/contour_plots_turbine_c_cp.png}
 %     \caption{Static pressure coefficient for the turbine flow.}
@@ -488,15 +485,22 @@ The boundary-layer-like behaviour around the surface of objects is also present 
 As was explained in \hyperref[sec:NACA_aerofoil]{NACA 2412 aerofoil}, this is one of the aftermaths of
 the smoothing factor, which adds artificial viscosity, increasing entropy generation around the surface of objects
  and reducing pressure gradients.
+ \begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\linewidth]{plots/contour_plots_turbine_c_mach.png}
+    \caption{Mach number contours for the turbine.}
+    \label{fig:mach_contours_turbine}
+\end{figure}
 
-\begin{figure}[!h]
+
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=\linewidth]{plots/contour_plots_turbine_c_entropy_rise.png}
     \caption{Entropy generation from the turbine blade.}
     \label{fig:entropy_contours_turbine}
 \end{figure}
 
-\begin{figure}[!h]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=\linewidth]{plots/convergence_plot_turbine_c.png}
     \caption{Turbine convergence results at default parameters.}
@@ -513,35 +517,38 @@ in more detail in \hyperref[sec:quality_and_regularity_of_mesh]{Quality and regu
 \phantomsection
 \subsection*{Lift coefficient investigation}\label{sec:lift_coefficient_investigation}
 
-\hl{how is CL calculated?}
-
 The coefficient of lift was calculated by integrating the pressure coefficient along the top and bottom surfaces of the aerofoil.
 Graphically, it is represented by the area between the $c_p$ curves, as shown in \cref{fig:cp_plot_naca}.
-This was calculated at multiple angles of attack, and compared to literature values at different Reynolds numbers.
+This was calculated at multiple angles of attack, and compared to experimental data at different Reynolds numbers~\cite{airfoiltools_naca2412}.
+
+\begin{equation*}
+    C_L = \frac{1}{c}\oint_{\mathcal{C}} c_p\,\mathrm{d}x,
+\end{equation*}
+where $c$ is the aerofoil chord length.
 
 Results for an angle of attack of $\alpha = 0^{\circ}$ are shown in \cref{tab:naca2412_lift_coefficient,fig:cl_comparison_naca}.
 
-\begin{table}[!h]
+\begin{table}[!htbp]
     \centering
     \footnotesize
-    \caption{Lift-coefficient comparison for the NACA 2412 aerofoil \hl{remember to cite!!!!} at an angle of attack of $\alpha = 0^{\circ}$.}
+    \caption{Lift-coefficient comparison for the NACA 2412 aerofoil~\cite{airfoiltools_naca2412} at an angle of attack of $\alpha = 0^{\circ}$.}
     \label{tab:naca2412_lift_coefficient}
     \begin{tabular}{ccc}
         \toprule
-        Solver $C_L$ & Literature $C_L$ \\
+        Solver $C_L$ & Airfoil Tools $C_L$ \\
         \midrule
         0.248 & 0.240-0.253 \\
         \bottomrule
     \end{tabular}
 \end{table}
 
-This shows very good agreement between CFD data and experimental data at zero incidence.
+This shows very good agreement between the CFD data and literature values at zero incidence.
 
 Angles of attack can be adjusted by regenerating the mesh and rotating the aerofoil about its quarter-chord.
 Positive angles raise the leading edge, negative angles lowers it. \Cref{fig:cp_contours_naca_alpha_15} shows the pressure distribution 
 around the aerofoil rotated $10^{\circ}$.
 
-\begin{figure}[!h]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=\linewidth]{plots/contour_plots_naca_cp_alpha_15.png}
     \caption{Pressure distribution around the aerofoil with $\alpha=15^{\circ}$.}
@@ -553,21 +560,21 @@ The pressure coefficient distribution on the upper surface is far more negative 
 This is exactly what is predicted by modelling inviscid flow on a thin aerofoil.
 
 Angles of attack in the domain $\alpha \in \left[-16^{\circ}, 20^{\circ} \right]$ were swept, and the resulting calculated $C_L$
-values compared to values found in \hl{cite!!!!} at different Reynolds numbers (in the range $5 \times 10^{4} \le Re \le 1 \times 10^{6}$).
+values compared to the literature predictions listed by Airfoil Tools~\cite{airfoiltools_naca2412} at different Reynolds numbers (in the range $5 \times 10^{4} \le Re \le 1 \times 10^{6}$).
 It is important to note that the CFD solver using using the Euler equations, the flow does not have any physical viscosity. As a result, the
 solution depends on Mach number alone and Reynolds number for the solutions cannot be calculated (there are no actual length scales and the flow
 is assumed completely inviscid).
 
-\begin{figure}[!h]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=\linewidth]{plots/naca_cl_comparison.png}
-    \caption{Lift coefficient comparison between experimental data gathered from \hl{cite!!!!} at different $Re$ values, and the CFD solver.}
+    \caption{Lift coefficient comparison between the CDF solver and~\cite{airfoiltools_naca2412} at different $Re$ .}
     \label{fig:cl_comparison_naca}
 \end{figure}
 
-It is observed that in the interval $\alpha \in \left[ -10, 10 \right]$, the CFD and experimental results closely match. In this linear region,
+It is observed that in the interval $\alpha \in \left[ -10, 10 \right]$, the CFD and experimental data closely match. In this linear region,
 the $C_L$ gain per degree of angle of attack is slightly underpredicted by the solver (around $8.75 \times 10^{-2}$ \unit{\per\degree} compared to
-$~9.5 \times 10^{-2}$ \unit{\per\degree} for experimental results). This is quite surprising - the CFD model contains boundary walls, which if too
+$~9.5 \times 10^{-2}$ \unit{\per\degree} for~\cite{airfoiltools_naca2412}). This is quite surprising - the CFD model contains boundary walls, which if too
 close should slightly overestimate the lift generated due to blockage ratio and ground effects, rather than underestimate it. 
 Furthermore, in inviscid flows, generated lift should be slightly higher than in viscous flow with a boundary layer. In viscous flows,
 the boundary layer grows with the length of the aerofoil which effecitvely reduces its camber and lift generated.
@@ -575,16 +582,16 @@ the boundary layer grows with the length of the aerofoil which effecitvely reduc
 As explained in \hyperref[sec:NACA_aerofoil]{NACA 2412 aerofoil}, this is a sequel of the smoothing factor, which adds artificial viscosity and 
 reduces magnitudes of pressure gradients in the flow.
 
-However, at $\alpha = 0^{\circ}$, the CFD and experimental data are very well-correlated.
+However, at $\alpha = 0^{\circ}$, the CFD and experimental results are very well-correlated.
 
-At higher magnitudes of $\alpha$, CFD and experimental data start differing more significantly. Real viscous flows start separating, which stalls the 
+At higher magnitudes of $\alpha$, the CFD and experimental results start differing more significantly. Real viscous flows start separating, which stalls the
 aerofoil and minimizes $C_L$. Inviscid flows do not have this phenomenon, as they cannot separate, which explains why the CFD results do not account
 for the stall behaviour (and $C_L$ becomes overestimated).
 
 \subsubsection*{Quality and regularity of the mesh}\label{sec:quality_and_regularity_of_mesh}
 
 
-\begin{figure*}[!h]
+\begin{figure*}[!htbp]
     \centering
     \includegraphics[width=\linewidth]{plots/naca_mesh_quality_skewness_detail_1_4.png}
     \caption{The effect of elliptic smoothing levels $\mathtt{nsmooth}$ on the skewness of the mesh near the leading edge.}
@@ -615,7 +622,7 @@ solution stability and accuracy.
 
 \subsection*{Elliptic grid smoothing on cell skewness, aspect ratio and growth ratio}
 
-\begin{figure}[!h]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=\linewidth]{plots/naca_skewness_cdf.png}
     \caption{CDF plot of the skewness ratio of the mesh at varying $\mathtt{nsmooth}$ levels.}
@@ -641,7 +648,7 @@ As $\mathtt{nsmooth}$ increases, these corners with previously very high skewnes
 start getting higher skewness factors.
 
 
-\begin{figure}[!h]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=\linewidth]{plots/naca_aspect_ratio_cdf.png}
     \caption{CDF plot of the aspect ratio of the mesh at varying $\mathtt{nsmooth}$ levels.}
@@ -667,7 +674,7 @@ Hence, elliptic smoothing seems to have generally positive effects on lowering t
 higher CFL numbers.
 
 
-\begin{figure}[!h]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=\linewidth]{plots/naca_growth_ratio_cdf.png}
     \caption{CDF plot of the growth ratio of the mesh at varying $\mathtt{nsmooth}$ levels.}
@@ -698,7 +705,7 @@ The effects of elliptic grid smoothing on cell skewness, aspect and grow ratios,
 stability of the solver. \Cref{fig:naca_max_stable_cfl_nsmooth,fig:naca_min_stable_sfac_nsmooth} display its impact on the maximum stable CFL number
 and minimum stable smoothing factor $sfac$ respectively.
 
-\begin{figure}[!h]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=\linewidth]{plots/naca_nsmooth_max_stable_cfl.png}
     \caption{Maximum stable CFL number with varying elliptic cell smoothing $\mathtt{nsmooth}$.}
@@ -710,7 +717,7 @@ and by quite a considerable $53.2\%$.
 The main driver of this decrease in stability comes from the increase in mean cell skewness and therefore the geometric distortions that would increase
 errors in flux calculations.
 
-\begin{figure}[!h]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=\linewidth]{plots/naca_nsmooth_min_stable_sfac.png}
     \caption{Minimun stable $sfac$ with varying elliptic cell smoothing $\mathtt{nsmooth}$.}
@@ -722,7 +729,7 @@ in overall cell skewness most likely plays a big role in this, as the $sfac$ smo
 
 \subsection*{Elliptic grid smoothing on accuracy}
 
-\begin{figure}[!h]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=\linewidth]{plots/naca_nsmooth_residuals.png}
     \caption{Normalised residual values with varying elliptic cell smoothing $\mathtt{nsmooth}$.}
@@ -750,7 +757,8 @@ especially important for the NACA geometry where cell sizes and shape vary massi
 Smoothing out the residuals by introducing a residual smoothing factor $sfac\_res$ increased stability even more and allowed for even higher CFL numbers,
 but slowed down the solver massively.
 
-\hl{talk about varying meshes}
+Multi-grid convergence acceleration was also added as an initial improvement with the aim improving convergence speed, but it was very hard to integrate it
+with the full multi-mesh solver, so it was quickly removed.
 
 The solver was extended to handle more complex geometries and external flows, by having tolerating multiple meshes to be patched together.
 This allowed the regularity of the meshes (skewness, aspect ratio, and growth ratio) to be tuned to optimize stability and accuracy. It was found that
@@ -765,5 +773,8 @@ which would massively reduce entropy generation around the boundaries of the mes
 accounted for to generate an accurate boundary layer and predict its potential separation along the aerofoil or the turbine. However, for this,
 the mesh around the surfaces need to be orders of magnitude smaller, and a truthful turbulence model used.
 
+\begin{strip}
+\bibliography{references}
+\end{strip}
 
 \end{document}

@@ -345,6 +345,8 @@ INPUT /usr/share/texlive/texmf-dist/tex/latex/dblfloatfix/dblfloatfix.sty
 INPUT /usr/share/texlive/texmf-dist/tex/latex/dblfloatfix/dblfloatfix.sty
 INPUT /usr/share/texlive/texmf-dist/tex/latex/base/fixltx2e.sty
 INPUT /usr/share/texlive/texmf-dist/tex/latex/base/fixltx2e.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/sttools/cuted.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/sttools/cuted.sty
 INPUT /usr/share/texlive/texmf-dist/tex/latex/graphics/color.sty
 INPUT build/main.aux
 INPUT build/main.aux
@@ -538,6 +540,9 @@ INPUT ./plots/naca_nsmooth_residuals.png
 INPUT ./plots/naca_nsmooth_residuals.png
 INPUT ./plots/naca_nsmooth_residuals.png
 INPUT ./plots/naca_nsmooth_residuals.png
+INPUT build/main.bbl
+INPUT build/main.bbl
+INPUT build/main.bbl
 INPUT build/main.aux
 INPUT build/main.out
 INPUT build/main.out
