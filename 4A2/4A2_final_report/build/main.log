@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.10.1)  14 DEC 2026 18:27
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.10.1)  14 DEC 2026 18:38
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -799,28 +799,28 @@ Package: cuted 2025/12/15 v2.10 Mixing onecolumn and twocolumn modes (ST)
 \viper@penalty=\count388
 \strip@page@discards=\dimen380
 )
-Package translations Info: No language package found. I am going to use `english' as default language. on input line 56.
+Package translations Info: No language package found. I am going to use `english' as default language. on input line 57.
  (build/main.aux)
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 56.
-LaTeX Font Info:    ... okay on input line 56.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 56.
-LaTeX Font Info:    ... okay on input line 56.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 56.
-LaTeX Font Info:    ... okay on input line 56.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 56.
-LaTeX Font Info:    ... okay on input line 56.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 56.
-LaTeX Font Info:    ... okay on input line 56.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 56.
-LaTeX Font Info:    ... okay on input line 56.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 56.
-LaTeX Font Info:    ... okay on input line 56.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 56.
-LaTeX Font Info:    ... okay on input line 56.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 56.
-LaTeX Font Info:    ... okay on input line 56.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 57.
+LaTeX Font Info:    ... okay on input line 57.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 57.
+LaTeX Font Info:    ... okay on input line 57.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 57.
+LaTeX Font Info:    ... okay on input line 57.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 57.
+LaTeX Font Info:    ... okay on input line 57.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 57.
+LaTeX Font Info:    ... okay on input line 57.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 57.
+LaTeX Font Info:    ... okay on input line 57.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 57.
+LaTeX Font Info:    ... okay on input line 57.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 57.
+LaTeX Font Info:    ... okay on input line 57.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 57.
+LaTeX Font Info:    ... okay on input line 57.
  (/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
 \scratchcounter=\count389
@@ -895,36 +895,36 @@ Package siunitx Warning: Detected the "physics" package:
 (/usr/share/texlive/texmf-dist/tex/latex/translations/translations-basic-dictionary-english.trsl
 File: translations-basic-dictionary-english.trsl (english translation file `translations-basic-dictionary')
 )
-Package translations Info: loading dictionary `translations-basic-dictionary' for `english'. on input line 56.
-Package hyperref Info: Link coloring OFF on input line 56.
+Package translations Info: loading dictionary `translations-basic-dictionary' for `english'. on input line 57.
+Package hyperref Info: Link coloring OFF on input line 57.
  (build/main.out) (build/main.out)
 \@outlinefile=\write4
 \openout4 = `main.out'.
 
-LaTeX Font Info:    Trying to load font information for U+msa on input line 85.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 86.
  (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 85.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 86.
  (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
-Underfull \hbox (badness 10000) in paragraph at lines 99--99
+Underfull \hbox (badness 10000) in paragraph at lines 100--100
 []|\OT1/cmr/m/n/8 Max
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 99--99
+Underfull \hbox (badness 10000) in paragraph at lines 100--100
 []|\OT1/cmr/m/n/8 Min
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 100--100
+Underfull \hbox (badness 10000) in paragraph at lines 101--101
 []|\OT1/cmr/m/n/8 Mass-flow
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 100--101
+Underfull \hbox (badness 10000) in paragraph at lines 101--102
 []|\OT1/cmr/m/n/8 Entropy
  []
 
@@ -935,149 +935,152 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
 ]
-Underfull \hbox (badness 10000) in paragraph at lines 167--167
+Underfull \hbox (badness 10000) in paragraph at lines 168--168
 []|\OT1/cmr/m/n/8 Max
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 167--167
+Underfull \hbox (badness 10000) in paragraph at lines 168--168
 []|\OT1/cmr/m/n/8 Min
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 168--168
+Underfull \hbox (badness 10000) in paragraph at lines 169--169
 []|\OT1/cmr/m/n/8 Mass-flow
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 168--169
+Underfull \hbox (badness 10000) in paragraph at lines 169--170
 []|\OT1/cmr/m/n/8 Entropy
  []
 
 <plots/contour_plots_corner_mach.png, id=30, 396.0396pt x 456.7464pt>
 File: plots/contour_plots_corner_mach.png Graphic file (type png)
 <use plots/contour_plots_corner_mach.png>
-Package pdftex.def Info: plots/contour_plots_corner_mach.png  used on input line 179.
+Package pdftex.def Info: plots/contour_plots_corner_mach.png  used on input line 180.
 (pdftex.def)             Requested size: 218.81444pt x 252.35428pt.
 <plots/timing_plot_RK1-RK4.png, id=32, 563.4651pt x 346.896pt>
 File: plots/timing_plot_RK1-RK4.png Graphic file (type png)
 <use plots/timing_plot_RK1-RK4.png>
-Package pdftex.def Info: plots/timing_plot_RK1-RK4.png  used on input line 190.
+Package pdftex.def Info: plots/timing_plot_RK1-RK4.png  used on input line 191.
 (pdftex.def)             Requested size: 218.81444pt x 134.71193pt.
 <plots/convergence_plot_density_RK1-RK4.png, id=33, 607.7907pt x 452.1693pt>
 File: plots/convergence_plot_density_RK1-RK4.png Graphic file (type png)
 <use plots/convergence_plot_density_RK1-RK4.png>
-Package pdftex.def Info: plots/convergence_plot_density_RK1-RK4.png  used on input line 197.
+Package pdftex.def Info: plots/convergence_plot_density_RK1-RK4.png  used on input line 198.
 (pdftex.def)             Requested size: 218.81444pt x 162.78772pt.
 [2 <./plots/contour_plots_corner_mach.png> <./plots/timing_plot_RK1-RK4.png> <./plots/convergence_plot_density_RK1-RK4.png>]
-Underfull \hbox (badness 1043) in paragraph at lines 215--219
+Underfull \hbox (badness 1043) in paragraph at lines 216--220
 \OT1/cmr/m/n/10 Initially, the ba-sic solver used a very con-ser-va-tive
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 239--239
+Underfull \hbox (badness 10000) in paragraph at lines 240--240
 []|\OT1/cmr/m/n/8 Max
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 239--239
+Underfull \hbox (badness 10000) in paragraph at lines 240--240
 []|\OT1/cmr/m/n/8 Min
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 240--240
+Underfull \hbox (badness 10000) in paragraph at lines 241--241
 []|\OT1/cmr/m/n/8 Mass-flow
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 240--241
+Underfull \hbox (badness 10000) in paragraph at lines 241--242
 []|\OT1/cmr/m/n/8 Entropy
  []
 
 <plots/convergence_plot_spacially_varying_timestep.png, id=51, 607.7907pt x 452.1693pt>
 File: plots/convergence_plot_spacially_varying_timestep.png Graphic file (type png)
 <use plots/convergence_plot_spacially_varying_timestep.png>
-Package pdftex.def Info: plots/convergence_plot_spacially_varying_timestep.png  used on input line 259.
+Package pdftex.def Info: plots/convergence_plot_spacially_varying_timestep.png  used on input line 260.
 (pdftex.def)             Requested size: 243.12881pt x 180.87831pt.
 
-Underfull \hbox (badness 10000) in paragraph at lines 296--296
+Underfull \hbox (badness 10000) in paragraph at lines 297--297
 []|\OT1/cmr/m/n/8 Max
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 296--296
+Underfull \hbox (badness 10000) in paragraph at lines 297--297
 []|\OT1/cmr/m/n/8 Min
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 296--296
+Underfull \hbox (badness 10000) in paragraph at lines 297--297
 []|\OT1/cmr/m/n/8 Conv.
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 296--296
+Underfull \hbox (badness 10000) in paragraph at lines 297--297
 []|\OT1/cmr/m/n/8 CPU
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 297--297
+Underfull \hbox (badness 10000) in paragraph at lines 298--298
 []|\OT1/cmr/m/n/8 Mass-flow
  []
 
 
-Overfull \hbox (1.65463pt too wide) in paragraph at lines 297--298
+Overfull \hbox (1.65463pt too wide) in paragraph at lines 298--299
 []|\OT1/cmr/m/n/8 Entropy
  []
 
 
-Overfull \hbox (3.95728pt too wide) in paragraph at lines 294--303
+Overfull \hbox (3.95728pt too wide) in paragraph at lines 295--304
  [][] 
  []
 
-<plots/convergence_plot_density_sfac_res.png, id=54, 607.7907pt x 452.1693pt>
+[3 <./plots/convergence_plot_spacially_varying_timestep.png>]
+<plots/convergence_plot_density_sfac_res.png, id=63, 607.7907pt x 452.1693pt>
 File: plots/convergence_plot_density_sfac_res.png Graphic file (type png)
 <use plots/convergence_plot_density_sfac_res.png>
-Package pdftex.def Info: plots/convergence_plot_density_sfac_res.png  used on input line 310.
+Package pdftex.def Info: plots/convergence_plot_density_sfac_res.png  used on input line 311.
 (pdftex.def)             Requested size: 243.12881pt x 180.87831pt.
-[3 <./plots/convergence_plot_spacially_varying_timestep.png>]
-<plots/contour_plots_naca_cp.png, id=70, 557.6835pt x 310.5201pt>
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [4 <./plots/convergence_plot_density_sfac_res.png>]
+<plots/contour_plots_naca_cp.png, id=78, 557.6835pt x 310.5201pt>
 File: plots/contour_plots_naca_cp.png Graphic file (type png)
 <use plots/contour_plots_naca_cp.png>
-Package pdftex.def Info: plots/contour_plots_naca_cp.png  used on input line 374.
+Package pdftex.def Info: plots/contour_plots_naca_cp.png  used on input line 375.
 (pdftex.def)             Requested size: 243.12881pt x 135.37364pt.
- [4 <./plots/convergence_plot_density_sfac_res.png>]
-<plots/cp_plot_naca.png, id=84, 679.0971pt x 447.8331pt>
+<plots/cp_plot_naca.png, id=79, 679.0971pt x 447.8331pt>
 File: plots/cp_plot_naca.png Graphic file (type png)
 <use plots/cp_plot_naca.png>
-Package pdftex.def Info: plots/cp_plot_naca.png  used on input line 386.
+Package pdftex.def Info: plots/cp_plot_naca.png  used on input line 382.
 (pdftex.def)             Requested size: 243.12881pt x 160.33145pt.
-<plots/contour_plots_naca_p0_ratio.png, id=88, 552.1428pt x 318.9516pt>
+<plots/contour_plots_naca_p0_ratio.png, id=81, 552.1428pt x 318.9516pt>
 File: plots/contour_plots_naca_p0_ratio.png Graphic file (type png)
 <use plots/contour_plots_naca_p0_ratio.png>
-Package pdftex.def Info: plots/contour_plots_naca_p0_ratio.png  used on input line 409.
+Package pdftex.def Info: plots/contour_plots_naca_p0_ratio.png  used on input line 394.
 (pdftex.def)             Requested size: 243.12881pt x 140.4462pt.
-<plots/sfac_sweep_naca.png, id=89, 1284.8pt x 851.18pt>
+<plots/sfac_sweep_naca.png, id=82, 1284.8pt x 851.18pt>
 File: plots/sfac_sweep_naca.png Graphic file (type png)
 <use plots/sfac_sweep_naca.png>
-Package pdftex.def Info: plots/sfac_sweep_naca.png  used on input line 416.
+Package pdftex.def Info: plots/sfac_sweep_naca.png  used on input line 407.
 (pdftex.def)             Requested size: 243.12881pt x 161.06349pt.
-<plots/contour_plots_naca_p0_ratio_sfac_0_1.png, id=90, 552.1428pt x 318.9516pt>
+<plots/contour_plots_naca_p0_ratio_sfac_0_1.png, id=84, 552.1428pt x 318.9516pt>
 File: plots/contour_plots_naca_p0_ratio_sfac_0_1.png Graphic file (type png)
 <use plots/contour_plots_naca_p0_ratio_sfac_0_1.png>
-Package pdftex.def Info: plots/contour_plots_naca_p0_ratio_sfac_0_1.png  used on input line 426.
+Package pdftex.def Info: plots/contour_plots_naca_p0_ratio_sfac_0_1.png  used on input line 416.
 (pdftex.def)             Requested size: 243.12881pt x 140.4462pt.
-<plots/naca_entropy_rise_vs_sfac.png, id=91, 489.5088pt x 346.896pt>
+ [5 <./plots/contour_plots_naca_cp.png> <./plots/cp_plot_naca.png> <./plots/contour_plots_naca_p0_ratio.png> <./plots/sfac_sweep_naca.png> <./plots/contour_plots_naca_p0_ratio_sfac_0_1.png>]
+<plots/naca_entropy_rise_vs_sfac.png, id=105, 489.5088pt x 346.896pt>
 File: plots/naca_entropy_rise_vs_sfac.png Graphic file (type png)
 <use plots/naca_entropy_rise_vs_sfac.png>
-Package pdftex.def Info: plots/naca_entropy_rise_vs_sfac.png  used on input line 433.
+Package pdftex.def Info: plots/naca_entropy_rise_vs_sfac.png  used on input line 427.
 (pdftex.def)             Requested size: 243.12881pt x 172.29364pt.
- [5 <./plots/contour_plots_naca_cp.png> <./plots/cp_plot_naca.png> <./plots/contour_plots_naca_p0_ratio.png> <./plots/sfac_sweep_naca.png> <./plots/contour_plots_naca_p0_ratio_sfac_0_1.png>]
-<plots/convergence_plot_naca.png, id=107, 607.7907pt x 456.9873pt>
+<plots/convergence_plot_naca.png, id=106, 607.7907pt x 456.9873pt>
 File: plots/convergence_plot_naca.png Graphic file (type png)
 <use plots/convergence_plot_naca.png>
 Package pdftex.def Info: plots/convergence_plot_naca.png  used on input line 443.
 (pdftex.def)             Requested size: 243.12881pt x 182.80562pt.
-<plots/convergence_plot_naca_high_cfl.png, id=109, 607.7907pt x 452.1693pt>
+<plots/convergence_plot_naca_high_cfl.png, id=108, 607.7907pt x 452.1693pt>
 File: plots/convergence_plot_naca_high_cfl.png Graphic file (type png)
 <use plots/convergence_plot_naca_high_cfl.png>
 Package pdftex.def Info: plots/convergence_plot_naca_high_cfl.png  used on input line 453.
@@ -1107,31 +1110,28 @@ Underfull \hbox (badness 10000) in paragraph at lines 467--468
 []|\OT1/cmr/m/n/8 Entropy
  []
 
-<plots/contour_plots_turbine_c_mach.png, id=111, 455.5419pt x 415.0707pt>
+<plots/contour_plots_turbine_c_mach.png, id=110, 455.5419pt x 415.0707pt>
 File: plots/contour_plots_turbine_c_mach.png Graphic file (type png)
 <use plots/contour_plots_turbine_c_mach.png>
 Package pdftex.def Info: plots/contour_plots_turbine_c_mach.png  used on input line 490.
 (pdftex.def)             Requested size: 243.12881pt x 221.53177pt.
-
-Underfull \vbox (badness 3872) has occurred while \output is active []
-
-<plots/contour_plots_turbine_c_entropy_rise.png, id=112, 476.2593pt x 415.0707pt>
+<plots/contour_plots_turbine_c_entropy_rise.png, id=111, 476.2593pt x 415.0707pt>
 File: plots/contour_plots_turbine_c_entropy_rise.png Graphic file (type png)
 <use plots/contour_plots_turbine_c_entropy_rise.png>
 Package pdftex.def Info: plots/contour_plots_turbine_c_entropy_rise.png  used on input line 498.
 (pdftex.def)             Requested size: 243.12881pt x 211.89224pt.
-<plots/convergence_plot_turbine_c.png, id=113, 607.7907pt x 452.1693pt>
+<plots/convergence_plot_turbine_c.png, id=112, 607.7907pt x 452.1693pt>
 File: plots/convergence_plot_turbine_c.png Graphic file (type png)
 <use plots/convergence_plot_turbine_c.png>
 Package pdftex.def Info: plots/convergence_plot_turbine_c.png  used on input line 505.
 (pdftex.def)             Requested size: 243.12881pt x 180.87831pt.
- [6 <./plots/naca_entropy_rise_vs_sfac.png> <./plots/convergence_plot_naca.png> <./plots/convergence_plot_naca_high_cfl.png> <./plots/contour_plots_turbine_c_mach.png>]
-<plots/contour_plots_naca_cp_alpha_15.png, id=135, 552.1428pt x 310.5201pt>
+[6 <./plots/naca_entropy_rise_vs_sfac.png> <./plots/convergence_plot_naca.png> <./plots/convergence_plot_naca_high_cfl.png>]
+<plots/contour_plots_naca_cp_alpha_15.png, id=134, 552.1428pt x 310.5201pt>
 File: plots/contour_plots_naca_cp_alpha_15.png Graphic file (type png)
 <use plots/contour_plots_naca_cp_alpha_15.png>
 Package pdftex.def Info: plots/contour_plots_naca_cp_alpha_15.png  used on input line 553.
 (pdftex.def)             Requested size: 243.12881pt x 136.73349pt.
- [7 <./plots/contour_plots_turbine_c_entropy_rise.png> <./plots/convergence_plot_turbine_c.png> <./plots/contour_plots_naca_cp_alpha_15.png>]
+ [7 <./plots/contour_plots_turbine_c_mach.png> <./plots/contour_plots_turbine_c_entropy_rise.png> <./plots/convergence_plot_turbine_c.png> <./plots/contour_plots_naca_cp_alpha_15.png>]
 <plots/naca_cl_comparison.png, id=151, 656.6934pt x 440.3652pt>
 File: plots/naca_cl_comparison.png Graphic file (type png)
 <use plots/naca_cl_comparison.png>
@@ -1142,6 +1142,9 @@ File: plots/naca_mesh_quality_skewness_detail_1_4.png Graphic file (type png)
 <use plots/naca_mesh_quality_skewness_detail_1_4.png>
 Package pdftex.def Info: plots/naca_mesh_quality_skewness_detail_1_4.png  used on input line 596.
 (pdftex.def)             Requested size: 500.484pt x 136.90154pt.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
 <plots/naca_skewness_cdf.png, id=157, 520.344pt x 375.804pt>
 File: plots/naca_skewness_cdf.png Graphic file (type png)
 <use plots/naca_skewness_cdf.png>
@@ -1158,38 +1161,35 @@ File: plots/naca_growth_ratio_cdf.png Graphic file (type png)
 <use plots/naca_growth_ratio_cdf.png>
 Package pdftex.def Info: plots/naca_growth_ratio_cdf.png  used on input line 679.
 (pdftex.def)             Requested size: 243.12881pt x 175.59573pt.
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [9 <./plots/naca_mesh_quality_skewness_detail_1_4.png> <./plots/naca_skewness_cdf.png> <./plots/naca_aspect_ratio_cdf.png> <./plots/naca_growth_ratio_cdf.png>]
-<plots/naca_nsmooth_max_stable_cfl.png, id=186, 505.89pt x 361.35pt>
+ [9 <./plots/naca_mesh_quality_skewness_detail_1_4.png> <./plots/naca_skewness_cdf.png> <./plots/naca_aspect_ratio_cdf.png>]
+<plots/naca_nsmooth_max_stable_cfl.png, id=181, 505.89pt x 361.35pt>
 File: plots/naca_nsmooth_max_stable_cfl.png Graphic file (type png)
 <use plots/naca_nsmooth_max_stable_cfl.png>
-Package pdftex.def Info: plots/naca_nsmooth_max_stable_cfl.png  used on input line 710.
+Package pdftex.def Info: plots/naca_nsmooth_max_stable_cfl.png  used on input line 706.
 (pdftex.def)             Requested size: 243.12881pt x 173.66658pt.
-<plots/naca_nsmooth_min_stable_sfac.png, id=187, 505.89pt x 361.35pt>
+<plots/naca_nsmooth_min_stable_sfac.png, id=184, 505.89pt x 361.35pt>
 File: plots/naca_nsmooth_min_stable_sfac.png Graphic file (type png)
 <use plots/naca_nsmooth_min_stable_sfac.png>
-Package pdftex.def Info: plots/naca_nsmooth_min_stable_sfac.png  used on input line 722.
+Package pdftex.def Info: plots/naca_nsmooth_min_stable_sfac.png  used on input line 723.
 (pdftex.def)             Requested size: 243.12881pt x 173.66658pt.
-<plots/naca_nsmooth_residuals.png, id=188, 505.89pt x 361.35pt>
+<plots/naca_nsmooth_residuals.png, id=185, 505.89pt x 361.35pt>
 File: plots/naca_nsmooth_residuals.png Graphic file (type png)
 <use plots/naca_nsmooth_residuals.png>
-Package pdftex.def Info: plots/naca_nsmooth_residuals.png  used on input line 734.
+Package pdftex.def Info: plots/naca_nsmooth_residuals.png  used on input line 735.
 (pdftex.def)             Requested size: 243.12881pt x 173.66658pt.
- [10 <./plots/naca_nsmooth_max_stable_cfl.png> <./plots/naca_nsmooth_min_stable_sfac.png> <./plots/naca_nsmooth_residuals.png>] (build/main.bbl)
+ [10 <./plots/naca_growth_ratio_cdf.png> <./plots/naca_nsmooth_max_stable_cfl.png> <./plots/naca_nsmooth_min_stable_sfac.png> <./plots/naca_nsmooth_residuals.png>] (build/main.bbl)
 CUTED [- LAST -]
-Extra skip:0.0pt
-Left:330.31665pt/1.94444pt
-Right:334.0pt/1.94444pt
-Split: 334.13054pt
-Output:334.13054pt
+Extra skip:25.31665pt
+Left:405.31665pt/1.94444pt
+Right:380.0pt/1.94444pt
+Split: 404.65833pt
+Output:404.65833pt
 Pageshrink: 0.0pt
 Pagestretch: 0.0pt
 @colht:681.15898pt
-CUTED [output]: 334.13054pt
-CUTED [leftcolumn badness]: 5
-CUTED [rightcolumn badness]: 0
+CUTED [output]: 404.65833pt
+CUTED [leftcolumn badness]: 45
+CUTED [rightcolumn badness]: 10000
  [11
 
 
@@ -1204,13 +1204,13 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 Here is how much of TeX's memory you used:
  41819 strings out of 469438
  984030 string characters out of 5468410
- 1476877 words of memory out of 5000000
+ 1477916 words of memory out of 5000000
  69816 multiletter control sequences out of 15000+600000
  637150 words of font info for 79 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
- 99i,19n,108p,807b,1056s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 99i,19n,108p,807b,1034s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt8.pfb>
-Output written on build/main.pdf (11 pages, 8228697 bytes).
+Output written on build/main.pdf (11 pages, 8228702 bytes).
 PDF statistics:
  286 PDF objects out of 1000 (max. 8388607)
  185 compressed objects within 2 object streams

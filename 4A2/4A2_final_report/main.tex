@@ -1,4 +1,4 @@
-\documentclass[twocolumn]{article}
+\documentclass[10pt,twocolumn]{article}
 \usepackage{float}
 \usepackage{graphicx}
 \usepackage{fancyhdr}
@@ -19,7 +19,7 @@
 \usepackage{siunitx}
 \usepackage{url}
 \usepackage{ctable}
-\usepackage{natbib}
+\usepackage[numbers]{natbib}
 \bibliographystyle{plain}
 \usepackage{physics}
 \usepackage[inline]{enumitem}
@@ -35,6 +35,7 @@
 
 \geometry{margin=2cm}
 \setlength{\columnsep}{0.5cm}
+\setlength{\parskip}{0.25em}
 
 \definecolor{navy}{HTML}{0B1F3A}
 
@@ -66,18 +67,18 @@ The basic 2-dimensional Euler solver was enhanced with three improvements to imp
 Runge-Kutta massively improved stability, which allowed for much higher CFL numbers (1.06 to 2.32) and lower smoothing factors (0.09 to 0.01) at the expense of CPU time.
 Spacially varying timesteps reduced the number of iterations needed for convergence and was especially important in more complex geometries where cell sizes vary widely.
 Residual averaging massively slowed down the solver, but did improve stability and for higher CFL numbers to be used.
-
+\vspace{0.25em}\\
 \indent With all these improvements, and extending the solver to handle multi-mesh complex geometries and external flows, its results on a 2412 NACA aerofoil were
 compared to experimental data.
 \textbf{Optimal CFL and $sfac$ values} of \textbf{2.21 and 0.25} respectively were determined and used.
 The lift coefficient $C_L$ values closely matched the values reported by~\cite{airfoiltools_naca2412}. Lift gain per incidence was 8\% underestimated for small angles of attacks.
-
+\vspace{0.25em}\\
 \indent Multi-grid convergence acceleration was also added as an initial improvement with the aim improving convergence speed, but it was very hard to integrate it
 with the full multi-mesh solver, so it was quickly removed.
-
+\vspace{0.25em}\\
 \indent The effects of the regularity and quality of the meshes around the aerofoil on numerical accuracy and stability were investigated, and elliptic grid smoothing was
 tuned to optimize these parameters.
-
+\vspace{0.25em}\\
 \indent Non-negligible amounts of artificial viscosity were still present in the solution, which was very difficult to reduce without impeding on stability.
 This could be improved in the future by adding deferred correction.
 
@@ -376,11 +377,6 @@ A more detailed analysis of the lift coefficient is presented in \hyperref[sec:l
     \label{fig:cp_contours_naca}
 \end{figure}
 
-There is a strong stagnation point at the leading edge of the aerofoil, and a weak stagnation point at the trailing edge.
-This latter point is a small indication of inviscid flow, which the solver assumes by using the Euler equations.
-However, the flow is not perfectly inviscid due to the presence of artificial viscosity. There is a small amount of entropy generation, 
-which smooths the flow to follow the Kutta condition at the trailing edge, and can be equivalently shown by the decreases in stagnation pressure along the surfaces in \cref{fig:stag_pressure_contours_naca}.
-
 \begin{figure}[!htbp]
     \centering
     \includegraphics[width=\linewidth]{plots/cp_plot_naca.png}
@@ -388,21 +384,10 @@ which smooths the flow to follow the Kutta condition at the trailing edge, and c
     \label{fig:cp_plot_naca}
 \end{figure}
 
-
-
-
-To reduce this undesirable effect and improve accuracy, a couple parameters can be tuned.
-Changing the CFL number does not affect the amount of artificial viscosity, as it is purely time-stepping parameter. Therefore, for speed efficiency,
-it was pushed as high as possible.
-However, pushing it too high requires a higher smoothing factor $sfac$ to keep the solver stable, and this parameter does have a notable impact on the accuracy.
-
-
-
-\Cref{fig:sfac_on_cl} implies that an increase in smoothing factor results in a decrease of $C_L$ at full convergence. But what is correct?
-
-
-\Cref{fig:stag_pressure_contours_naca_sfac_0_1,fig:sfac_on_entropy} show that decreasing $sfac$ reduces stagnation pressure loss on the surfaces of the aerofoil,
-thereby shrinking entropy generation and having a positive effect on the correctness of the solver results.
+There is a strong stagnation point at the leading edge of the aerofoil, and a weak stagnation point at the trailing edge.
+This latter point is a small indication of inviscid flow, which the solver assumes by using the Euler equations.
+However, the flow is not perfectly inviscid due to the presence of artificial viscosity. There is a small amount of entropy generation, 
+which smooths the flow to follow the Kutta condition at the trailing edge, and can be equivalently shown by the decreases in stagnation pressure along the surfaces in \cref{fig:stag_pressure_contours_naca}.
 
 \begin{figure}[!htbp]
     \centering
@@ -411,6 +396,12 @@ thereby shrinking entropy generation and having a positive effect on the correct
     \label{fig:stag_pressure_contours_naca}
 \end{figure}
 
+
+To reduce this undesirable effect and improve accuracy, a couple parameters can be tuned.
+Changing the CFL number does not affect the amount of artificial viscosity, as it is purely time-stepping parameter. Therefore, for speed efficiency,
+it was pushed as high as possible.
+However, pushing it too high requires a higher smoothing factor $sfac$ to keep the solver stable, and this parameter does have a notable impact on the accuracy.
+
 \begin{figure}[!htbp]
     \centering
     \includegraphics[width=\linewidth]{plots/sfac_sweep_naca.png}
@@ -418,8 +409,7 @@ thereby shrinking entropy generation and having a positive effect on the correct
     \label{fig:sfac_on_cl}
 \end{figure}
 
-This is obvious. From the interim report it was apparent that the smoothing factor helped stability at the expense of accuracy. In the NACA case,
-smoothing the solution lessens the pressure difference between the top and bottom surfaces of the aerofoil, thereby reducing the calculated lift coefficient $C_L$.
+\Cref{fig:sfac_on_cl} implies that an increase in smoothing factor results in a decrease of $C_L$ at full convergence. But what is correct?
 
 \begin{figure}[!htbp]
     \centering
@@ -428,12 +418,22 @@ smoothing the solution lessens the pressure difference between the top and botto
     \label{fig:stag_pressure_contours_naca_sfac_0_1}
 \end{figure}
 
+\Cref{fig:stag_pressure_contours_naca_sfac_0_1,fig:sfac_on_entropy} show that decreasing $sfac$ reduces stagnation pressure loss on the surfaces of the aerofoil,
+thereby shrinking entropy generation and having a positive effect on the correctness of the solver results.
+
+
 \begin{figure}[!htbp]
     \centering
     \includegraphics[width=\linewidth]{plots/naca_entropy_rise_vs_sfac.png}
     \caption{Effect of smoothing factor on the flow's entropy rise.}
     \label{fig:sfac_on_entropy}
 \end{figure}
+
+
+This is obvious. From the interim report it was apparent that the smoothing factor helped stability at the expense of accuracy. In the NACA case,
+smoothing the solution lessens the pressure difference between the top and bottom surfaces of the aerofoil, thereby reducing the calculated lift coefficient $C_L$.
+
+
 
 Therefore, to maintain a reasonable speed of convergence while still achieving good accuracy, a relatively low smoothing factor of 0.25 was used.
 The resultant maximum stable CFL was 2.21, which was run for the rest of the report.
@@ -701,16 +701,17 @@ greatly.
 
 \subsection*{Elliptic grid smoothing on stability}
 
-The effects of elliptic grid smoothing on cell skewness, aspect and grow ratios, as asserted in the previous section, have meaningful impacts on the
-stability of the solver. \Cref{fig:naca_max_stable_cfl_nsmooth,fig:naca_min_stable_sfac_nsmooth} display its impact on the maximum stable CFL number
-and minimum stable smoothing factor $sfac$ respectively.
-
 \begin{figure}[!htbp]
     \centering
     \includegraphics[width=\linewidth]{plots/naca_nsmooth_max_stable_cfl.png}
     \caption{Maximum stable CFL number with varying elliptic cell smoothing $\mathtt{nsmooth}$.}
     \label{fig:naca_max_stable_cfl_nsmooth}
 \end{figure}
+
+The effects of elliptic grid smoothing on cell skewness, aspect and grow ratios, as asserted in the previous section, have meaningful impacts on the
+stability of the solver. \Cref{fig:naca_max_stable_cfl_nsmooth,fig:naca_min_stable_sfac_nsmooth} display its impact on the maximum stable CFL number
+and minimum stable smoothing factor $sfac$ respectively.
+
 
 Unsurprisingly, as elliptic grid smoothing becomes more important, the CFL stable range worsens (for a constant smoothing factor value of $sfac = 0.25$),
 and by quite a considerable $53.2\%$.
