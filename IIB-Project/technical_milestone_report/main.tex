@@ -1,4 +1,4 @@
-\documentclass[10pt, a4paper]{article}
+\documentclass[12pt, a4paper]{article}
 \usepackage{float}
 \usepackage{graphicx}
 \usepackage{fancyhdr}
@@ -7,6 +7,8 @@
 \usepackage{xcolor, soul}
 \usepackage{changepage}  % allows temporary margin adjustments
 \usepackage{amsmath}
+\usepackage[english]{babel}
+\usepackage{csquotes}
 \usepackage[font=footnotesize, justification=centering]{caption}
 \usepackage{subcaption}
 \usepackage{wrapfig}
@@ -20,8 +22,6 @@
 \usepackage{url}
 \usepackage{lipsum}
 \usepackage{ctable}
-\usepackage[numbers]{natbib}
-\bibliographystyle{plain}
 \usepackage{physics}
 \usepackage[inline]{enumitem}
 \usepackage{titlesec}
@@ -33,7 +33,14 @@
 \usepackage{cleveref}
 \usepackage{dblfloatfix}
 \usepackage{cuted}
+\usepackage[
+    backend=biber,
+    style=numeric,
+    sorting=none
+]{biblatex}
 
+
+\addbibresource{references.bib}
 % \geometry{margin=2cm}
 % \setlength{\parskip}{0.25em}
 
@@ -60,24 +67,56 @@
 
 \section*{Summary}
 
-\lipsum[1]
+\lipsum[2]
+
+\cite{anderson2010}
 
 \section{Introduction}
 
-\section{Literature review}
+\subsection{Background and motivation}
 
-\subsection{\lipsum[3][1]}
+\lipsum[1]
 
-\lipsum
+\subsection{Project aims and objectives}
 
-\section{Experimental configuration}
+\lipsum[1]
 
-\section{Preliminary results}
+\section{Theoretical Background and Methodology}
 
-\subsection{Computer vision analysis}
+\subsection{Theoretical framework}
 
-\section{Plan and next steps}
+\lipsum[1]
+
+\subsection{Experimental methodology}
+
+\lipsum[1]
+
+\subsection{Computational methodology}
+
+% TODO: Maybe rename to computer vision methodology.
+
+\lipsum[1]
+
+\section{Progress and Results}
+
+\subsection{Preliminary investigations}
+
+\subsection{Experimental results}
+
+\subsection{Discussion}
+
+\section{Future Work}
+
+\subsection{Outstanding work}
+
+\subsection{Project timeline}
+
+\subsection{Project risks and mitigation}
 
 \section{Conclusions}
+
+\printbibliography[title={References}]
+
+\section*{Systems Map}
 
 \end{document}
