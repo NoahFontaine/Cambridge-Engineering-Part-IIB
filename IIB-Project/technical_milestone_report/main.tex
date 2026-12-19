@@ -1,0 +1,65 @@
+\documentclass[10pt, a4paper]{article}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage{afterpage}
+\usepackage{xcolor, soul}
+\usepackage{changepage}  % allows temporary margin adjustments
+\usepackage{amsmath}
+\usepackage[font=footnotesize, justification=centering]{caption}
+\usepackage{subcaption}
+\usepackage{wrapfig}
+\usepackage{multirow}
+\usepackage{booktabs}
+\usepackage{amssymb}
+\usepackage{soul,xcolor}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{siunitx}
+\usepackage{url}
+\usepackage{lipsum}
+\usepackage{ctable}
+\usepackage[numbers]{natbib}
+\bibliographystyle{plain}
+\usepackage{physics}
+\usepackage[inline]{enumitem}
+\usepackage{titlesec}
+\usepackage{overpic}
+\usepackage[normalem]{ulem}
+\usetikzlibrary{intersections}
+\usepgfplotslibrary{fillbetween}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cleveref}
+\usepackage{dblfloatfix}
+\usepackage{cuted}
+
+% \geometry{margin=2cm}
+% \setlength{\parskip}{0.25em}
+
+\definecolor{navy}{HTML}{0B1F3A}
+
+\newcommand{\placeholder}[3]{\begin{tikzpicture}\node[draw=navy,dashed,fill=navy,text=navy!60,minimum width=#1,minimum height=#2,align=center,font=\small]{#3};\end{tikzpicture}}
+
+\setlist[itemize]{nosep, topsep=-0em}
+% \titlespacing*{\subsection}{0pt}{1.5ex plus 0.5ex minus 0.2ex}{0.5ex}
+
+% \setlength{\fboxsep}{0pt} % Padding between border and image
+% \setlength{\fboxrule}{0.5pt} % Thickness of the border
+
+\title{\vspace{-2em}\textbf{\lipsum[3][1]}}
+\author{
+  2266T
+  \and
+  \today\\}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{\lipsum[1][1]}
+
+\lipsum
+
+\end{document}
