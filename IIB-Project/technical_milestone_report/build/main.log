@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.10.1)  19 DEC 2026 18:26
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.10.1)  21 DEC 2026 19:26
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1198,9 +1198,9 @@ File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 LaTeX Font Info:    Trying to load font information for U+msb on input line 67.
  (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
-) [1
+) (./sections/01_summary.tex) (./sections/02_introduction.tex) (./sections/03_theoretical_background_and_methodology.tex [1
 
-{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}] [2] [3] (build/main.aux)
+{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}]) (./sections/04_progress_and_results.tex) (./sections/05_future_work.tex) (./sections/06_conclusions.tex) (./sections/07_references.tex [2]) (./sections/08_systems_map.tex) [3] (build/main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -1212,15 +1212,15 @@ Package logreq Info: Writing requests to 'main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 50354 strings out of 469438
- 1152752 string characters out of 5468410
+ 50419 strings out of 469438
+ 1154993 string characters out of 5468410
  2139545 words of memory out of 5000000
- 78313 multiletter control sequences out of 15000+600000
+ 78353 multiletter control sequences out of 15000+600000
  632903 words of font info for 60 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
  99i,6n,108p,1297b,2257s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmti12.pfb>
-Output written on build/main.pdf (3 pages, 49165 bytes).
+Output written on build/main.pdf (3 pages, 48965 bytes).
 PDF statistics:
  110 PDF objects out of 1000 (max. 8388607)
  98 compressed objects within 1 object stream
