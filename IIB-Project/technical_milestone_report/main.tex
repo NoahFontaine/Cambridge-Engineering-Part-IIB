@@ -54,11 +54,21 @@
 % \setlength{\fboxsep}{0pt} % Padding between border and image
 % \setlength{\fboxrule}{0.5pt} % Thickness of the border
 
-\title{\vspace{-2em}\textbf{\lipsum[3][1]}}
-\author{
+\title{
+  \makebox[\textwidth][c]{%
+    \parbox{1.05\textwidth}{%
+      \centering
+      \vspace{-3em}
+      {\normalsize\mdseries Technical Milestone Report}\\
+      {\Large\bfseries Shock-induced boundary-layer separation unsteadiness\\
+       in jet intakes under crosswind}\\[-2em]
+    }%
+  }%
+}
+\author{\normalsize
   Noah Fontaine
   \and
-  \today\\}
+  \normalsize\today\\}
 \date{}
 
 \begin{document}
