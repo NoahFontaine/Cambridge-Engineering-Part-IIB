@@ -1,5 +1,5 @@
 \documentclass[12pt,a4paper]{article}
- 
+
 \usepackage[T1]{fontenc}
 % Fonts: Palatino text and maths throughout
 \usepackage{mathpazo}
@@ -8,7 +8,6 @@
 \usepackage{microtype}
 \usepackage{graphicx}
 \usepackage{booktabs}
-\usepackage{lipsum}
 \usepackage{float}
 \usepackage{siunitx}
 \usepackage{enumitem,amssymb}
@@ -25,21 +24,21 @@
 \definecolor{muted}{HTML}{5F6B76}
 \usepackage[colorlinks=true,allcolors=accent]{hyperref}
 \usepackage[nameinlink,noabbrev]{cleveref}
- 
+
 \addbibresource{references.bib}
 \setlist[itemize]{nosep,leftmargin=*}
 \setlist[enumerate]{nosep,leftmargin=*}
 \setlength{\parindent}{1.5em}
 \setlength{\parskip}{0pt}
 \emergencystretch=2em
- 
+
 % Headings: serif small capitals, unnumbered, no colour
 \setcounter{secnumdepth}{0}
 \titleformat{\section}{\bfseries\large\scshape}{}{0pt}{}
 \titleformat{\subsection}{\normalfont\normalsize\itshape}{}{0pt}{}
 \titlespacing*{\section}{0pt}{1.6em}{0.7em}
 \titlespacing*{\subsection}{0pt}{1em}{0.4em}
- 
+
 % Running header and page number
 \setlength{\headheight}{15pt}
 \pagestyle{fancy}
@@ -49,18 +48,18 @@
 \fancyhead[R]{\footnotesize 2266T}
 \fancyfoot[C]{\footnotesize\thepage}
 \fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\footnotesize\thepage}}
- 
+
 % Captions and reference list
 \captionsetup{font=small,labelfont=sc,labelsep=period,skip=6pt}
 \renewcommand{\arraystretch}{1.2}
 \AtBeginBibliography{\small}
 \setlength{\bibitemsep}{0.4em}
 \sisetup{per-mode=symbol}
- 
+
 \newcommand{\todo}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
 \newcommand{\MtCOtwoe}{\ensuremath{\mathrm{MtCO_2e\,yr^{-1}}}}
 \newcommand{\MtCOtyr}{\MtCOtwoe}
- 
+
 \newlist{todolist}{itemize}{2}
 \setlist[todolist]{label=$\square$}
 \usepackage{pifont}
@@ -69,11 +68,11 @@
 \newcommand{\done}{\rlap{$\square$}{\raisebox{2pt}{\large\hspace{1pt}\cmark}}%
 \hspace{-2.5pt}}
 \newcommand{\wontfix}{\rlap{$\square$}{\large\hspace{1pt}\xmark}}
- 
+
 \title{Supermarket refrigeration: reducing refrigerant leakage and energy use}
 \author{2266T}
 \date{\today}
- 
+
 % Centred journal-style title block
 \makeatletter
 \renewcommand{\maketitle}{%
@@ -83,7 +82,7 @@
   \vspace*{-30pt}
   \hrule height 0.6pt
   \vspace{12pt}
-  {\Large Supermarket refrigeration:\\[3pt] reducing refrigerant leakage and energy use\par}
+  {\Large Refrigeration in the food industry:\\[3pt] reducing refrigerant leakage and energy use\par}
   \vspace{10pt}
   {\small\@author\qquad\qquad\@date\par}
   \vspace{10pt}
@@ -91,4 +90,8 @@
   \vspace{4pt}
   \par\endgroup}
 \makeatother
- 
+
+% Review mode: new or rewritten text shows in red.
+% When you have approved everything, change C00000 to 000000.
+\definecolor{newtext}{HTML}{C00000}
+\newenvironment{added}{\color{newtext}\hypersetup{allcolors=newtext}}{\par}
